@@ -1,5 +1,7 @@
 $(function () {
 
+    // DATA E HORA
+
     function updateDateTime() {
 
         const now = new Date();
@@ -24,5 +26,29 @@ $(function () {
     updateDateTime();
 
     setInterval(updateDateTime, 1000);
+
+
+    // MODAL DE TAREFAS
+
+    const taskModal = $("#task-modal")[0];
+
+    function openTaskModal() {
+        $("#task-form")[0].reset();
+        $("#modal-title").text("Nova tarefa");
+
+        taskModal.showModal();
+    }
+
+    function closeTaskModal() {
+        taskModal.close();
+    }
+
+    $("#new-task").on("click", openTaskModal);
+
+    $("#close-modal, #cancel-task").on("click", closeTaskModal);
+
+    $("#task-form").on("submit", function (event) {
+        event.preventDefault();
+    });
 
 });

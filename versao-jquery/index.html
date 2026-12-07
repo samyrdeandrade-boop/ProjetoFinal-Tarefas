@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -10,6 +11,8 @@
 </head>
 
 <body>
+
+    <!-- CABEÇALHO -->
 
     <header class="app-header">
 
@@ -27,7 +30,215 @@
 
     <main class="dashboard">
 
+        <!-- INDICADORES -->
+
+        <section class="task-summary" aria-label="Resumo das tarefas">
+
+            <article class="summary-card total">
+                <h2>Total de tarefas</h2>
+                <span id="total-count">0</span>
+            </article>
+
+            <article class="summary-card todo">
+                <h2>Por Fazer</h2>
+                <span id="todo-count">0</span>
+            </article>
+
+            <article class="summary-card progress">
+                <h2>Em Progresso</h2>
+                <span id="progress-count">0</span>
+            </article>
+
+            <article class="summary-card completed">
+                <h2>Concluídas</h2>
+                <span id="completed-count">0</span>
+            </article>
+
+        </section>
+
+        <!-- BARRA DE FERRAMENTAS -->
+
+        <section class="toolbar" aria-label="Ferramentas de tarefas">
+
+            <form id="search-form" class="search-form">
+
+                <div class="search-field">
+
+                    <input
+                        type="text"
+                        id="search-input"
+                        placeholder="Pesquisar tarefas..."
+                        aria-label="Pesquisar tarefas"
+                    >
+
+                    <button
+                        type="button"
+                        id="clear-search"
+                        aria-label="Limpar pesquisa"
+                    >
+                        &times;
+                    </button>
+
+                </div>
+
+                <button type="submit" class="btn-secondary">
+                    Pesquisar
+                </button>
+
+            </form>
+
+            <select id="priority-filter" aria-label="Filtrar por prioridade">
+                <option value="all">Todas as prioridades</option>
+                <option value="high">Alta</option>
+                <option value="medium">Média</option>
+                <option value="low">Baixa</option>
+            </select>
+
+            <button type="button" id="new-task" class="btn-primary">
+                + Nova tarefa
+            </button>
+
+        </section>
+
+        <!-- KANBAN -->
+
+        <section class="kanban-board" aria-label="Quadro de tarefas">
+
+            <section class="kanban-column" data-status="todo">
+
+                <h2 class="column-title todo-title">
+                    Por Fazer
+                </h2>
+
+                <div class="task-list" id="todo-list">
+                    <p class="empty-state">Nenhuma tarefa</p>
+                </div>
+
+            </section>
+
+            <section class="kanban-column" data-status="progress">
+
+                <h2 class="column-title progress-title">
+                    Em Progresso
+                </h2>
+
+                <div class="task-list" id="progress-list">
+                    <p class="empty-state">Nenhuma tarefa</p>
+                </div>
+
+            </section>
+
+            <section class="kanban-column" data-status="completed">
+
+                <h2 class="column-title completed-title">
+                    Concluída
+                </h2>
+
+                <div class="task-list" id="completed-list">
+                    <p class="empty-state">Nenhuma tarefa</p>
+                </div>
+
+            </section>
+
+        </section>
+
     </main>
+
+    <!-- MODAL DE TAREFAS -->
+
+    <dialog id="task-modal" class="task-modal" aria-labelledby="modal-title">
+
+        <div class="modal-header">
+
+            <h2 id="modal-title">Nova tarefa</h2>
+
+            <button
+                type="button"
+                id="close-modal"
+                aria-label="Fechar formulário"
+            >
+                &times;
+            </button>
+
+        </div>
+
+        <form id="task-form">
+
+            <div class="form-group">
+
+                <label for="task-title">Título</label>
+
+                <input
+                    type="text"
+                    id="task-title"
+                    name="title"
+                    placeholder="Digite o título da tarefa..."
+                    required
+                    autofocus
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="task-description">Descrição</label>
+
+                <textarea
+                    id="task-description"
+                    name="description"
+                    rows="4"
+                    placeholder="Descreva a tarefa..."
+                ></textarea>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="task-priority">Prioridade</label>
+
+                    <select id="task-priority" name="priority">
+                        <option value="low">Baixa</option>
+                        <option value="medium" selected>Média</option>
+                        <option value="high">Alta</option>
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="task-status">Estado</label>
+
+                    <select id="task-status" name="status">
+                        <option value="todo">Por Fazer</option>
+                        <option value="progress">Em Progresso</option>
+                        <option value="completed">Concluída</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    id="cancel-task"
+                    class="btn-secondary"
+                >
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn-primary">
+                    Guardar tarefa
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
 
     <script src="jquery-4.1.0.min.js"></script>
     <script src="script.js"></script>
