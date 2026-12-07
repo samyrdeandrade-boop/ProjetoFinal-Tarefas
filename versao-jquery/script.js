@@ -24,6 +24,11 @@ $(function () {
     };
 
 
+    // ESTADO DOS FILTROS
+
+    let activeStatusFilter = "all";
+
+
     // LOCAL STORAGE
 
     let storageAvailable = true;
@@ -489,9 +494,20 @@ $(function () {
 
         if (moveTask(taskId, newStatus)) {
 
-            $(".task-card").filter(function () {
-                return $(this).attr("data-id") === taskId;
-            }).find(".move-task").trigger("focus");
+            const moveButton = $(".task-card")
+                .filter(function () {
+                    return $(this).attr("data-id") === taskId;
+                })
+                .find(".move-task");
+
+            if (moveButton.length > 0) {
+
+                moveButton.trigger("focus");
+
+            } else {
+
+                $(".summary-card.active").trigger("focus");
+            }
         }
     });
 
@@ -528,13 +544,149 @@ $(function () {
     });
 
 
+    // NORMALIZAÇÃO DO TEXTO
+
+    function normalizeText(text) {
+
+        return String(text ?? "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .trim();
+    }
+
+
+    // PESQUISA E FILTROS
+
+    function getFilteredTasks() {
+
+        const searchTerm = normalizeText(
+            $("#search-input").val()
+        );
+
+        const selectedPriority = $("#priority-filter").val();
+
+        return tasks.filter(function (task) {
+
+            const matchesStatus =
+                activeStatusFilter === "all" ||
+                task.status === activeStatusFilter;
+
+            const matchesPriority =
+                selectedPriority === "all" ||
+                task.priority === selectedPriority;
+
+            const matchesSearch =
+                normalizeText(task.title).includes(searchTerm) ||
+                normalizeText(task.description).includes(searchTerm);
+
+            return matchesStatus &&
+                   matchesPriority &&
+                   matchesSearch;
+        });
+    }
+
+
+    // EVENTOS DA PESQUISA
+
+    $("#search-input").on("input", function () {
+
+        renderTasks();
+    });
+
+    $("#search-form").on("submit", function (event) {
+
+        event.preventDefault();
+
+        renderTasks();
+    });
+
+    $("#clear-search").on("click", function () {
+
+        $("#search-input").val("");
+
+        renderTasks();
+
+        $("#search-input").trigger("focus");
+    });
+
+    $("#priority-filter").on("change", function () {
+
+        renderTasks();
+    });
+
+
+    // INDICADORES INTERATIVOS
+
+    $(".summary-card").on("click", function () {
+
+        activeStatusFilter = $(this).attr("data-filter");
+
+        $(".summary-card")
+            .removeClass("active")
+            .attr("aria-pressed", "false");
+
+        $(this)
+            .addClass("active")
+            .attr("aria-pressed", "true");
+
+        renderTasks();
+    });
+
+
+    // VISIBILIDADE DAS COLUNAS
+
+    function updateColumnVisibility() {
+
+        const showAll = activeStatusFilter === "all";
+
+        $(".kanban-board").toggleClass(
+            "single-column",
+            !showAll
+        );
+
+        $(".kanban-column").each(function () {
+
+            const columnStatus = $(this).attr("data-status");
+
+            const shouldHide =
+                !showAll &&
+                columnStatus !== activeStatusFilter;
+
+            $(this).prop("hidden", shouldHide);
+        });
+    }
+
+
+    // RESULTADOS DA PESQUISA
+
+    function updateFilterResults(filteredTasks) {
+
+        const total = tasks.length;
+
+        const visible = filteredTasks.length;
+
+        $("#filter-results").text(
+            "A mostrar " + visible + " de " + total + " tarefas."
+        );
+    }
+
+
     // RENDERIZAÇÃO DAS TAREFAS
 
     function renderTasks() {
 
+        const filteredTasks = getFilteredTasks();
+
+        const hasSearch =
+            normalizeText($("#search-input").val()) !== "";
+
+        const hasPriorityFilter =
+            $("#priority-filter").val() !== "all";
+
         $(".task-list").empty();
 
-        tasks.forEach(function (task) {
+        filteredTasks.forEach(function (task) {
 
             const card = createTaskCard(task);
 
@@ -548,14 +700,23 @@ $(function () {
 
             if (list.children().length === 0) {
 
+                const message =
+                    hasSearch || hasPriorityFilter
+                        ? "Nenhuma tarefa encontrada"
+                        : "Nenhuma tarefa";
+
                 const emptyMessage = $("<p>")
                     .addClass("empty-state")
-                    .text("Nenhuma tarefa");
+                    .text(message);
 
                 list.append(emptyMessage);
             }
 
         });
+
+        updateColumnVisibility();
+
+        updateFilterResults(filteredTasks);
     }
 
 

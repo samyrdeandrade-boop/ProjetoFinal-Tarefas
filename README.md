@@ -36,7 +36,7 @@ Os dados serão armazenados localmente no navegador através do Local Storage, s
 - [x] Alterar o estado das tarefas.
 - [x] Organizar tarefas em colunas Kanban.
 - [x] Guardar automaticamente os dados no Local Storage.
-- [ ] Pesquisar e filtrar tarefas.
+- [x] Pesquisar e filtrar tarefas.
 - [ ] Interface responsiva.
 
 ## 4. Funcionalidades adicionais planejadas
@@ -47,18 +47,21 @@ Os dados serão armazenados localmente no navegador através do Local Storage, s
 - [x] Indicador de tarefas por fazer.
 - [x] Indicador de tarefas em progresso.
 - [x] Indicador de tarefas concluídas.
-- [ ] Indicadores interativos com filtros rápidos por estado.
+- [x] Indicadores interativos com filtros rápidos por estado.
 - [x] Data e relógio em tempo real.
 - [ ] Adaptação dos indicadores a diferentes dispositivos.
 
 ### 4.2. Pesquisa e filtros
 
-- [ ] Pesquisa instantânea.
-- [ ] Botão Pesquisar.
-- [ ] Suporte à tecla Enter.
-- [ ] Botão para limpar a pesquisa.
-- [ ] Filtro por prioridade.
-- [ ] Mensagem quando nenhuma tarefa for encontrada.
+- [x] Pesquisa instantânea.
+- [x] Botão Pesquisar.
+- [x] Suporte à tecla Enter.
+- [x] Botão para limpar a pesquisa.
+- [x] Filtro por prioridade.
+- [x] Mensagem quando nenhuma tarefa for encontrada.
+- [x] Pesquisa independente de acentos e letras maiúsculas.
+- [x] Combinação simultânea dos filtros.
+- [x] Indicador da quantidade de resultados encontrados.
 
 ### 4.3. Gerenciamento de tarefas
 

@@ -34,25 +34,45 @@
 
         <section class="task-summary" aria-label="Resumo das tarefas">
 
-            <article class="summary-card total">
-                <h2>Total de tarefas</h2>
+            <button
+                type="button"
+                class="summary-card total active"
+                data-filter="all"
+                aria-pressed="true"
+            >
+                <span class="summary-label">Total de tarefas</span>
                 <span id="total-count">0</span>
-            </article>
+            </button>
 
-            <article class="summary-card todo">
-                <h2>Por Fazer</h2>
+            <button
+                type="button"
+                class="summary-card todo"
+                data-filter="todo"
+                aria-pressed="false"
+            >
+                <span class="summary-label">Por Fazer</span>
                 <span id="todo-count">0</span>
-            </article>
+            </button>
 
-            <article class="summary-card progress">
-                <h2>Em Progresso</h2>
+            <button
+                type="button"
+                class="summary-card progress"
+                data-filter="progress"
+                aria-pressed="false"
+            >
+                <span class="summary-label">Em Progresso</span>
                 <span id="progress-count">0</span>
-            </article>
+            </button>
 
-            <article class="summary-card completed">
-                <h2>Concluídas</h2>
+            <button
+                type="button"
+                class="summary-card completed"
+                data-filter="completed"
+                aria-pressed="false"
+            >
+                <span class="summary-label">Concluídas</span>
                 <span id="completed-count">0</span>
-            </article>
+            </button>
 
         </section>
 
@@ -99,6 +119,10 @@
             </button>
 
         </section>
+
+        <!-- RESULTADOS DA PESQUISA -->
+
+        <p id="filter-results" class="filter-results" role="status"></p>
 
         <!-- KANBAN -->
 

@@ -717,3 +717,90 @@ select:focus-visible {
         transition: none;
     }
 }
+/* INTERACTIVE SUMMARY CARDS */
+
+.summary-card {
+    position: relative;
+    text-align: left;
+    cursor: pointer;
+    width: 100%;
+    font-family: inherit;
+    color: var(--text);
+}
+
+.summary-card .summary-label {
+    color: var(--text-secondary);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.summary-card.total {
+    color: var(--text);
+}
+
+.summary-card.todo {
+    color: var(--info);
+}
+
+.summary-card.progress {
+    color: var(--primary);
+}
+
+.summary-card.completed {
+    color: var(--success);
+}
+
+/* ACTIVE SUMMARY CARD */
+
+.summary-card.active {
+    border-color: currentColor;
+    background-color: #27292f;
+    box-shadow: 0 0 15px #ffffff08;
+}
+
+.summary-card.active::after {
+    content: "✓";
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 16px;
+    font-weight: bold;
+    color: currentColor;
+}
+
+.summary-card .summary-label {
+    padding-right: 20px;
+}
+
+/* FILTER RESULTS */
+
+.filter-results {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+/* FILTERED KANBAN BOARD */
+
+.kanban-board.single-column {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.kanban-column[hidden] {
+    display: none;
+}
+
+/* RESPONSIVE FILTERS */
+
+@media (max-width: 600px) {
+
+    .summary-card .summary-label {
+        font-size: 13px;
+    }
+
+    .summary-card.active::after {
+        top: 10px;
+        right: 10px;
+        font-size: 13px;
+    }
+}
