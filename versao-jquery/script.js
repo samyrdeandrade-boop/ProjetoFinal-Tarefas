@@ -3,7 +3,7 @@ $(function () {
 
     // MODELO DE DADOS
 
-    const tasks = [];
+    const STORAGE_KEY = "taskflow-pro-jquery-tasks";
 
     const priorities = {
         high: "Alta",
@@ -16,6 +16,73 @@ $(function () {
         "progress",
         "completed"
     ];
+
+
+    // LOCAL STORAGE
+
+    let storageAvailable = true;
+
+    function loadTasks() {
+
+        try {
+
+            const savedTasks = localStorage.getItem(STORAGE_KEY);
+
+            if (savedTasks === null) {
+                return [];
+            }
+
+            const parsedTasks = JSON.parse(savedTasks);
+
+            if (!Array.isArray(parsedTasks)) {
+                throw new Error("Formato de dados inválido.");
+            }
+
+            return parsedTasks;
+
+        } catch (error) {
+
+            console.error("Erro ao recuperar tarefas:", error);
+
+            storageAvailable = false;
+
+            alert(
+                "Não foi possível recuperar as tarefas guardadas."
+            );
+
+            return [];
+        }
+    }
+
+    function saveTasks(taskList) {
+
+        if (!storageAvailable) {
+            alert("O armazenamento não está disponível.");
+            return false;
+        }
+
+        try {
+
+            localStorage.setItem(
+                STORAGE_KEY,
+                JSON.stringify(taskList)
+            );
+
+            return true;
+
+        } catch (error) {
+
+            console.error("Erro ao guardar tarefas:", error);
+
+            alert(
+                "Não foi possível guardar a tarefa. Tente novamente."
+            );
+
+            return false;
+        }
+    }
+
+    let tasks = loadTasks();
 
 
     // DATA E HORA
@@ -84,6 +151,7 @@ $(function () {
         const status = $("#task-status").val();
 
         if (!title) {
+
             $("#task-title")[0].setCustomValidity(
                 "Informe o título da tarefa."
             );
@@ -101,7 +169,13 @@ $(function () {
             status: status
         };
 
-        tasks.push(task);
+        const updatedTasks = [...tasks, task];
+
+        if (!saveTasks(updatedTasks)) {
+            return;
+        }
+
+        tasks = updatedTasks;
 
         renderTasks();
         updateSummary();

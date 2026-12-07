@@ -35,7 +35,7 @@ Os dados serão armazenados localmente no navegador através do Local Storage, s
 - [ ] Excluir tarefas.
 - [ ] Alterar o estado das tarefas.
 - [x] Organizar tarefas em colunas Kanban.
-- [ ] Guardar automaticamente os dados no Local Storage.
+- [x] Guardar automaticamente os dados no Local Storage.
 - [ ] Pesquisar e filtrar tarefas.
 - [ ] Interface responsiva.
 
@@ -126,7 +126,7 @@ Uma tarefa concluída não avançará automaticamente para outro estado.
 | --- | --- |
 | Alta | Vermelho |
 | Média | Amarelo |
-| Baixa | Verde |
+| Baixa | Azul |
 
 As cores serão acompanhadas de identificação textual para facilitar a acessibilidade.
 
