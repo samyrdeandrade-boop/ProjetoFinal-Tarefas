@@ -1395,3 +1395,80 @@ body.is-dragging * {
         0 12px 30px #00000066,
         0 0 20px #facc151a;
 }
+/* ACTION ICONS */
+
+.task-action,
+.btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.task-action svg,
+.btn-danger svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* DELETE CONFIRMATION */
+
+.delete-modal {
+    border-color: var(--danger);
+    max-width: 450px;
+}
+
+.delete-modal .modal-header h2 {
+    color: var(--danger);
+}
+
+.delete-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 24px;
+}
+
+#delete-task-title {
+    padding: 16px;
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+#delete-warning {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.btn-danger {
+    padding: 14px 20px;
+    background-color: var(--danger);
+    color: var(--background);
+    border: 1px solid var(--danger);
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-danger:hover {
+    background-color: #ef4444;
+}
+
+
+/* ERRORS INSIDE MODALS */
+
+.modal-errors:not(:empty) {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+}

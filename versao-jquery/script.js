@@ -316,15 +316,9 @@ $(function () {
 
     $("#details-delete").on("click", function () {
 
-        if (viewingTaskId === null) {
-            return;
-        }
+        if (viewingTaskId !== null) {
 
-        if (deleteTask(viewingTaskId)) {
-
-            closeDetailsModal();
-
-            $(".summary-card.active").trigger("focus");
+            deleteTask(viewingTaskId);
         }
     });
 
@@ -418,39 +412,65 @@ $(function () {
 
     // EXCLUSÃO DE TAREFAS
 
+    const deleteModal = $("#delete-modal")[0];
+
+    let pendingDeleteId = null;
+
     function deleteTask(taskId) {
 
         const task = tasks.find(function (item) {
+
             return item.id === taskId;
         });
 
-        if (!task) {
-            return false;
+        if (!task || deleteModal.open) {
+            return;
         }
 
-        const confirmed = confirm(
-            'Deseja excluir a tarefa "' + task.title + '"?'
-        );
+        pendingDeleteId = taskId;
 
-        if (!confirmed) {
-            return false;
+        $("#delete-task-title").text(task.title);
+
+        deleteModal.showModal();
+    }
+
+    $("#cancel-delete").on("click", function () {
+
+        deleteModal.close();
+    });
+
+    deleteModal.addEventListener("close", function () {
+
+        pendingDeleteId = null;
+    });
+
+    $("#confirm-delete").on("click", function () {
+
+        if (pendingDeleteId === null) {
+            return;
         }
+
+        const taskId = pendingDeleteId;
 
         const updatedTasks = tasks.filter(function (item) {
 
             return item.id !== taskId;
         });
 
-        const deleted = updateTasks(updatedTasks);
+        if (updateTasks(updatedTasks)) {
 
-        if (deleted) {
+            deleteModal.close();
+
+            if (detailsModal.open) {
+
+                closeDetailsModal();
+            }
+
+            $(".summary-card.active").trigger("focus");
 
             notifyTask("deleted");
         }
-
-        return deleted;
-    }
-
+    });
 
     // MOVIMENTAÇÃO DE TAREFAS
 
@@ -548,6 +568,33 @@ $(function () {
         $(".move-task").attr("aria-expanded", "false");
     }
 
+        // ÍCONES DAS AÇÕES
+
+    const actionIcons = {
+
+        edit: `
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m16 3 5 5L8 21H3v-5L16 3Z"/>
+                <path d="m13 6 5 5"/>
+            </svg>
+        `,
+
+        delete: `
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h18M9 6V3h6v3"/>
+                <path d="M5 6l1 15h12l1-15"/>
+                <path d="M10 10v7M14 10v7"/>
+            </svg>
+        `,
+
+        move: `
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 7h18l-4-4M21 7l-4 4"/>
+                <path d="M21 17H3l4-4M3 17l4 4"/>
+            </svg>
+        `
+    };
+
 
     // CRIAÇÃO DOS CARTÕES
 
@@ -598,6 +645,14 @@ $(function () {
             .text("↔ Mover");
 
         const moveMenu = createMoveMenu(task);
+
+                editButton.prepend(actionIcons.edit);
+
+        deleteButton.prepend(actionIcons.delete);
+
+        moveButton
+            .text("Mover")
+            .prepend(actionIcons.move);
 
         actions.append(
             editButton,
@@ -828,7 +883,6 @@ $(function () {
         renderTasks();
     });
 
-
     // VISIBILIDADE DAS COLUNAS
 
     function updateColumnVisibility() {
@@ -950,8 +1004,13 @@ $(function () {
         $("#completed-count").text(completed);
     }
 
-
     // INICIALIZAÇÃO DA INTERFACE
+
+    $("#details-edit").prepend(actionIcons.edit);
+
+    $("#details-delete").prepend(actionIcons.delete);
+
+    $("#confirm-delete").prepend(actionIcons.delete);
 
     renderTasks();
     updateSummary();
@@ -962,6 +1021,5 @@ $(function () {
     );
 
 });
-
 
 

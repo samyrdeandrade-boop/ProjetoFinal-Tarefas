@@ -111,9 +111,39 @@ function showToast(action, message) {
 
     const isError = action === "error";
 
-    const container = document.getElementById(
-        isError ? "toast-errors" : "toast-messages"
-    );
+        let container = document.getElementById(
+            isError ? "toast-errors" : "toast-messages"
+        );
+
+        if (isError) {
+
+            const openModals = document.querySelectorAll(
+                "dialog[open]"
+            );
+
+            const activeModal =
+                openModals[openModals.length - 1];
+
+            if (activeModal) {
+
+                let errorArea = activeModal.querySelector(
+                    ".modal-errors"
+                );
+
+                if (!errorArea) {
+
+                    errorArea = document.createElement("div");
+
+                    errorArea.className = "modal-errors";
+
+                    errorArea.setAttribute("role", "alert");
+
+                    activeModal.appendChild(errorArea);
+                }
+
+                container = errorArea;
+            }
+        }
 
     const toast = document.createElement("div");
 
