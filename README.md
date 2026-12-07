@@ -31,9 +31,9 @@ Os dados serão armazenados localmente no navegador através do Local Storage, s
 > Durante o desenvolvimento, os itens marcados como concluídos nas seções 3 e 4 correspondem à versão jQuery. As versões React e Angular serão implementadas posteriormente.
 
 - [x] Criar tarefas com título, descrição, prioridade e estado.
-- [ ] Editar tarefas.
-- [ ] Excluir tarefas.
-- [ ] Alterar o estado das tarefas.
+- [x] Editar tarefas.
+- [x] Excluir tarefas.
+- [x] Alterar o estado das tarefas.
 - [x] Organizar tarefas em colunas Kanban.
 - [x] Guardar automaticamente os dados no Local Storage.
 - [ ] Pesquisar e filtrar tarefas.
@@ -62,7 +62,7 @@ Os dados serão armazenados localmente no navegador através do Local Storage, s
 
 ### 4.3. Gerenciamento de tarefas
 
-- [ ] Modal reutilizável para criação e edição.
+- [x] Modal reutilizável para criação e edição.
 - [ ] Visualização dos detalhes das tarefas.
 - [x] Validação dos campos do formulário.
 - [ ] Botão para seleção direta do estado.

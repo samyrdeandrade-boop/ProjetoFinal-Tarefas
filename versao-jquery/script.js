@@ -75,7 +75,7 @@ $(function () {
             console.error("Erro ao guardar tarefas:", error);
 
             alert(
-                "Não foi possível guardar a tarefa. Tente novamente."
+                "Não foi possível guardar as alterações. Tente novamente."
             );
 
             return false;
@@ -83,6 +83,8 @@ $(function () {
     }
 
     let tasks = loadTasks();
+
+    let editingTaskId = null;
 
 
     // DATA E HORA
@@ -113,31 +115,93 @@ $(function () {
     setInterval(updateDateTime, 1000);
 
 
+    // ATUALIZAÇÃO DOS DADOS
+
+    function updateTasks(updatedTasks) {
+
+        if (!saveTasks(updatedTasks)) {
+            return false;
+        }
+
+        tasks = updatedTasks;
+
+        renderTasks();
+        updateSummary();
+
+        return true;
+    }
+
+
     // MODAL DE TAREFAS
 
     const taskModal = $("#task-modal")[0];
 
-    function openTaskModal() {
+    function resetTaskForm() {
 
         $("#task-form")[0].reset();
         $("#task-title")[0].setCustomValidity("");
+    }
+
+    function openTaskModal() {
+
+        editingTaskId = null;
+
+        resetTaskForm();
+
         $("#modal-title").text("Nova tarefa");
+
+        $("#task-form button[type='submit']")
+            .text("Guardar tarefa");
+
+        taskModal.showModal();
+    }
+
+    function openEditModal(taskId) {
+
+        const task = tasks.find(function (item) {
+            return item.id === taskId;
+        });
+
+        if (!task) {
+            return;
+        }
+
+        resetTaskForm();
+
+        editingTaskId = task.id;
+
+        $("#modal-title").text("Editar tarefa");
+
+        $("#task-title").val(task.title);
+        $("#task-description").val(task.description);
+        $("#task-priority").val(task.priority);
+        $("#task-status").val(task.status);
+
+        $("#task-form button[type='submit']")
+            .text("Guardar alterações");
 
         taskModal.showModal();
     }
 
     function closeTaskModal() {
+
         taskModal.close();
     }
+
+    taskModal.addEventListener("close", function () {
+
+        editingTaskId = null;
+    });
 
     $("#new-task").on("click", openTaskModal);
 
     $("#close-modal, #cancel-task").on("click", closeTaskModal);
 
 
-    // CRIAÇÃO DE TAREFAS
+    // CRIAÇÃO E EDIÇÃO DE TAREFAS
 
     $("#task-title").on("input", function () {
+
         this.setCustomValidity("");
     });
 
@@ -162,25 +226,65 @@ $(function () {
         }
 
         const task = {
-            id: crypto.randomUUID(),
+            id: editingTaskId ?? crypto.randomUUID(),
             title: title,
             description: description,
             priority: priority,
             status: status
         };
 
-        const updatedTasks = [...tasks, task];
+        let updatedTasks;
 
-        if (!saveTasks(updatedTasks)) {
+        if (editingTaskId !== null) {
+
+            updatedTasks = tasks.map(function (item) {
+
+                if (item.id === editingTaskId) {
+                    return task;
+                }
+
+                return item;
+            });
+
+        } else {
+
+            updatedTasks = [...tasks, task];
+        }
+
+        if (updateTasks(updatedTasks)) {
+
+            closeTaskModal();
+        }
+    });
+
+
+    // EXCLUSÃO DE TAREFAS
+
+    function deleteTask(taskId) {
+
+        const task = tasks.find(function (item) {
+            return item.id === taskId;
+        });
+
+        if (!task) {
             return;
         }
 
-        tasks = updatedTasks;
+        const confirmed = confirm(
+            'Deseja excluir a tarefa "' + task.title + '"?'
+        );
 
-        renderTasks();
-        updateSummary();
-        closeTaskModal();
-    });
+        if (!confirmed) {
+            return;
+        }
+
+        const updatedTasks = tasks.filter(function (item) {
+
+            return item.id !== taskId;
+        });
+
+        updateTasks(updatedTasks);
+    }
 
 
     // CRIAÇÃO DOS CARTÕES
@@ -204,10 +308,46 @@ $(function () {
             .addClass("task-description")
             .text(task.description);
 
-        card.append(priority, title, description);
+        const actions = $("<div>")
+            .addClass("task-actions");
+
+        const editButton = $("<button>")
+            .attr("type", "button")
+            .addClass("task-action edit-task")
+            .text("Editar");
+
+        const deleteButton = $("<button>")
+            .attr("type", "button")
+            .addClass("task-action delete-task")
+            .text("Excluir");
+
+        actions.append(editButton, deleteButton);
+
+        card.append(priority, title, description, actions);
 
         return card;
     }
+
+
+    // EVENTOS DOS CARTÕES
+
+    $(".kanban-board").on("click", ".edit-task", function () {
+
+        const taskId = $(this)
+            .closest(".task-card")
+            .attr("data-id");
+
+        openEditModal(taskId);
+    });
+
+    $(".kanban-board").on("click", ".delete-task", function () {
+
+        const taskId = $(this)
+            .closest(".task-card")
+            .attr("data-id");
+
+        deleteTask(taskId);
+    });
 
 
     // RENDERIZAÇÃO DAS TAREFAS

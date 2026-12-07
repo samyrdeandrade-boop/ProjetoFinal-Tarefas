@@ -593,3 +593,50 @@ select:focus-visible {
     background-color: #60a5fa1a;
     color: var(--info);
 }
+/* TASK ACTIONS */
+
+.task-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 14px;
+    margin-top: 4px;
+    border-top: 1px solid var(--border);
+}
+
+.task-action {
+    padding: 8px 12px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.edit-task {
+    color: var(--info);
+}
+
+.edit-task:hover {
+    background-color: #60a5fa1a;
+    border-color: var(--info);
+}
+
+.delete-task {
+    color: var(--danger);
+}
+
+.delete-task:hover {
+    background-color: #f871711a;
+    border-color: var(--danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .task-action {
+        transition: none;
+    }
+}
