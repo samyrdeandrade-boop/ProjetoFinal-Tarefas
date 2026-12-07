@@ -836,6 +836,7 @@ select:focus-visible {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
+    line-clamp: 3;
     overflow: hidden;
 }
 
@@ -950,5 +951,106 @@ select:focus-visible {
 
     .details-actions button {
         flex: 1;
+    }
+}
+/* DRAG AND DROP */
+
+.task-card {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+/* ORIGINAL CARD */
+
+.task-card.drag-source {
+    opacity: 0.25;
+    border-style: dashed;
+}
+
+/* FLOATING CARD */
+
+.task-card.drag-ghost {
+    position: fixed;
+    z-index: 1000;
+    margin: 0;
+    opacity: 1;
+    pointer-events: none;
+    background-color: #363941;
+    border: 1px solid var(--primary);
+    box-shadow: 0 15px 35px #00000066;
+}
+
+/* DRAGGING STATE */
+
+body.is-dragging,
+body.is-dragging * {
+    cursor: grabbing !important;
+    user-select: none;
+}
+
+/* DROP TARGET COLORS */
+
+.kanban-column[data-status="todo"] {
+    --drop-color: var(--info);
+}
+
+.kanban-column[data-status="progress"] {
+    --drop-color: var(--primary);
+}
+
+.kanban-column[data-status="completed"] {
+    --drop-color: var(--success);
+}
+
+/* DROP TARGET HIGHLIGHT */
+
+.kanban-column.drag-target {
+    border-color: var(--drop-color);
+    box-shadow: inset 0 0 0 1px var(--drop-color);
+}
+/* POST-IT DRAG EFFECT */
+
+.task-card.drag-ghost {
+    transform: rotate(-3deg) scale(1.02);
+    transform-origin: top left;
+
+    box-shadow:
+        0 25px 50px #00000066,
+        0 8px 18px #00000033;
+
+    border-color: var(--primary);
+    will-change: transform, left, top;
+}
+
+.task-card.drag-source {
+    opacity: 0.18;
+}
+
+.kanban-column {
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.kanban-column.drag-target {
+    background-color: #24262c;
+
+    box-shadow:
+        inset 0 0 0 1px var(--drop-color),
+        0 0 15px #ffffff08;
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .task-card.drag-ghost {
+        transform: none;
+    }
+
+    .kanban-column {
+        transition: none;
     }
 }

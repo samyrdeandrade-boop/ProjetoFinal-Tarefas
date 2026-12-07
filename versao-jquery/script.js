@@ -793,7 +793,18 @@ $(function () {
 
     function renderTasks() {
 
-        const filteredTasks = getFilteredTasks();
+        const priorityOrder = {
+            high: 1,
+            medium: 2,
+            low: 3
+        };
+
+        const filteredTasks = getFilteredTasks().sort(
+            function (a, b) {
+                return priorityOrder[a.priority] -
+                    priorityOrder[b.priority];
+            }
+        );
 
         const hasSearch =
             normalizeText($("#search-input").val()) !== "";
@@ -867,4 +878,11 @@ $(function () {
     renderTasks();
     updateSummary();
 
+    setupTaskDrag(
+        $(".kanban-board")[0],
+        moveTask
+    );
+
 });
+
+

@@ -72,6 +72,7 @@ Os dados serão armazenados localmente no navegador através do Local Storage, s
 - [x] Atualização automática dos indicadores.
 - [x] Descrição resumida nos cartões.
 - [x] Acesso aos detalhes através do teclado.
+- [x] Ordenação automática das tarefas por prioridade.
 
 ### 4.4. Interações dos cartões
 
@@ -84,8 +85,7 @@ Os dados serão armazenados localmente no navegador através do Local Storage, s
 - [ ] Retorno à posição original em caso de movimento inválido.
 - [x] Clique simples para visualizar os detalhes.
 - [ ] Toque prolongado para ativar o arraste no mobile.
-- [ ] Clique duplo para avançar ao próximo estado.
-- [ ] Mensagem informativa ao tentar avançar uma tarefa concluída.
+
 
 ### 4.5. Toast Notifications
 
