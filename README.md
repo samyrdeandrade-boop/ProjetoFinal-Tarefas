@@ -28,12 +28,13 @@ Os dados serão armazenados localmente no navegador através do Local Storage, s
 - Utilizar documentação técnica e versionamento incremental.
 
 ## 3. Funcionalidades obrigatórias
+> Durante o desenvolvimento, os itens marcados como concluídos nas seções 3 e 4 correspondem à versão jQuery. As versões React e Angular serão implementadas posteriormente.
 
-- [ ] Criar tarefas com título, descrição, prioridade e estado.
+- [x] Criar tarefas com título, descrição, prioridade e estado.
 - [ ] Editar tarefas.
 - [ ] Excluir tarefas.
 - [ ] Alterar o estado das tarefas.
-- [ ] Organizar tarefas em colunas Kanban.
+- [x] Organizar tarefas em colunas Kanban.
 - [ ] Guardar automaticamente os dados no Local Storage.
 - [ ] Pesquisar e filtrar tarefas.
 - [ ] Interface responsiva.
@@ -42,11 +43,12 @@ Os dados serão armazenados localmente no navegador através do Local Storage, s
 
 ### 4.1. Dashboard
 
-- [ ] Indicador do total de tarefas.
-- [ ] Indicador de tarefas por fazer.
-- [ ] Indicador de tarefas em progresso.
-- [ ] Indicador de tarefas concluídas.
-- [ ] Data e relógio em tempo real.
+- [x] Indicador do total de tarefas.
+- [x] Indicador de tarefas por fazer.
+- [x] Indicador de tarefas em progresso.
+- [x] Indicador de tarefas concluídas.
+- [ ] Indicadores interativos com filtros rápidos por estado.
+- [x] Data e relógio em tempo real.
 - [ ] Adaptação dos indicadores a diferentes dispositivos.
 
 ### 4.2. Pesquisa e filtros
@@ -62,9 +64,9 @@ Os dados serão armazenados localmente no navegador através do Local Storage, s
 
 - [ ] Modal reutilizável para criação e edição.
 - [ ] Visualização dos detalhes das tarefas.
-- [ ] Validação dos campos do formulário.
+- [x] Validação dos campos do formulário.
 - [ ] Botão para seleção direta do estado.
-- [ ] Atualização automática dos indicadores.
+- [x] Atualização automática dos indicadores.
 
 ### 4.4. Interações dos cartões
 

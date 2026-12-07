@@ -1,4 +1,22 @@
+
 $(function () {
+
+    // MODELO DE DADOS
+
+    const tasks = [];
+
+    const priorities = {
+        high: "Alta",
+        medium: "Média",
+        low: "Baixa"
+    };
+
+    const statuses = [
+        "todo",
+        "progress",
+        "completed"
+    ];
+
 
     // DATA E HORA
 
@@ -33,7 +51,9 @@ $(function () {
     const taskModal = $("#task-modal")[0];
 
     function openTaskModal() {
+
         $("#task-form")[0].reset();
+        $("#task-title")[0].setCustomValidity("");
         $("#modal-title").text("Nova tarefa");
 
         taskModal.showModal();
@@ -47,8 +67,134 @@ $(function () {
 
     $("#close-modal, #cancel-task").on("click", closeTaskModal);
 
-    $("#task-form").on("submit", function (event) {
-        event.preventDefault();
+
+    // CRIAÇÃO DE TAREFAS
+
+    $("#task-title").on("input", function () {
+        this.setCustomValidity("");
     });
+
+    $("#task-form").on("submit", function (event) {
+
+        event.preventDefault();
+
+        const title = $("#task-title").val().trim();
+        const description = $("#task-description").val().trim();
+        const priority = $("#task-priority").val();
+        const status = $("#task-status").val();
+
+        if (!title) {
+            $("#task-title")[0].setCustomValidity(
+                "Informe o título da tarefa."
+            );
+
+            $("#task-title")[0].reportValidity();
+
+            return;
+        }
+
+        const task = {
+            id: crypto.randomUUID(),
+            title: title,
+            description: description,
+            priority: priority,
+            status: status
+        };
+
+        tasks.push(task);
+
+        renderTasks();
+        updateSummary();
+        closeTaskModal();
+    });
+
+
+    // CRIAÇÃO DOS CARTÕES
+
+    function createTaskCard(task) {
+
+        const card = $("<article>")
+            .addClass("task-card")
+            .attr("data-id", task.id);
+
+        const priority = $("<span>")
+            .addClass("task-priority")
+            .addClass("priority-" + task.priority)
+            .text(priorities[task.priority]);
+
+        const title = $("<h3>")
+            .addClass("task-title")
+            .text(task.title);
+
+        const description = $("<p>")
+            .addClass("task-description")
+            .text(task.description);
+
+        card.append(priority, title, description);
+
+        return card;
+    }
+
+
+    // RENDERIZAÇÃO DAS TAREFAS
+
+    function renderTasks() {
+
+        $(".task-list").empty();
+
+        tasks.forEach(function (task) {
+
+            const card = createTaskCard(task);
+
+            $("#" + task.status + "-list").append(card);
+
+        });
+
+        statuses.forEach(function (status) {
+
+            const list = $("#" + status + "-list");
+
+            if (list.children().length === 0) {
+
+                const emptyMessage = $("<p>")
+                    .addClass("empty-state")
+                    .text("Nenhuma tarefa");
+
+                list.append(emptyMessage);
+            }
+
+        });
+    }
+
+
+    // INDICADORES DO DASHBOARD
+
+    function updateSummary() {
+
+        const total = tasks.length;
+
+        const todo = tasks.filter(function (task) {
+            return task.status === "todo";
+        }).length;
+
+        const progress = tasks.filter(function (task) {
+            return task.status === "progress";
+        }).length;
+
+        const completed = tasks.filter(function (task) {
+            return task.status === "completed";
+        }).length;
+
+        $("#total-count").text(total);
+        $("#todo-count").text(todo);
+        $("#progress-count").text(progress);
+        $("#completed-count").text(completed);
+    }
+
+
+    // INICIALIZAÇÃO DA INTERFACE
+
+    renderTasks();
+    updateSummary();
 
 });
