@@ -21,9 +21,23 @@
             <p>Organize. Priorize. Realize.</p>
         </div>
 
-        <div class="datetime">
-            <span id="clock">--:--</span>
-            <span id="date">Carregando data...</span>
+        <div class="header-tools">
+
+            <button
+                type="button"
+                id="open-preferences"
+                class="preferences-button"
+                aria-label="Preferências de notificações"
+                title="Preferências"
+            >
+                ⚙
+            </button>
+
+            <div class="datetime">
+                <span id="clock">--:--</span>
+                <span id="date">Carregando data...</span>
+            </div>
+
         </div>
 
     </header>
@@ -334,7 +348,134 @@
 
     </dialog>
 
+
+<!-- MODAL DE PREFERÊNCIAS -->
+
+        <dialog
+            id="preferences-modal"
+            class="task-modal"
+            aria-labelledby="preferences-title"
+        >
+
+            <div class="modal-header">
+
+                <h2 id="preferences-title">Preferências</h2>
+
+                <button
+                    type="button"
+                    id="close-preferences"
+                    class="modal-close"
+                    aria-label="Fechar preferências"
+                >
+                    &times;
+                </button>
+
+            </div>
+
+            <fieldset class="notification-preferences">
+
+                <legend>Modo de notificações</legend>
+
+                <label class="preference-option">
+
+                    <input
+                        type="radio"
+                        name="notification-mode"
+                        value="professional"
+                        checked
+                    >
+
+                    <div>
+                        <strong>Profissional</strong>
+                        <p>Mensagens sérias e motivadoras.</p>
+                    </div>
+
+                </label>
+
+                <label class="preference-option">
+
+                    <input
+                        type="radio"
+                        name="notification-mode"
+                        value="fun"
+                    >
+
+                    <div>
+                        <strong>Divertido</strong>
+                        <p>Motivação com criatividade e bom humor.</p>
+                    </div>
+
+                </label>
+
+                <label class="preference-option">
+
+                    <input
+                        type="radio"
+                        name="notification-mode"
+                        value="silent"
+                    >
+
+                    <div>
+                        <strong>Não Perturbe</strong>
+                        <p>Uma experiência mais silenciosa.</p>
+                    </div>
+
+                </label>
+
+            </fieldset>
+
+            <div
+                id="preferences-note"
+                class="preferences-note"
+                role="status"
+                hidden
+            >
+                <strong>Modo Não Perturbe ativado</strong>
+
+                <p>
+                    As mensagens motivacionais foram desativadas.
+                    Mensagens de erro, alertas importantes e
+                    confirmações de segurança permanecem ativos.
+                </p>
+            </div>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    id="preferences-back"
+                    class="btn-primary"
+                >
+                    Fechar
+                </button>
+
+            </div>
+
+        </dialog>
+
+
+        <!-- ÁREA DE NOTIFICAÇÕES -->
+
+        <div class="toast-container">
+
+            <div
+                id="toast-errors"
+                aria-live="assertive"
+                aria-relevant="additions"
+            ></div>
+
+            <div
+                id="toast-messages"
+                aria-live="polite"
+                aria-relevant="additions"
+            ></div>
+
+        </div>
+
+
     <script src="jquery-4.1.0.min.js"></script>
+    <script src="messages.js"></script>
+    <script src="notifications.js"></script>
     <script src="task-drag.js"></script>
     <script src="script.js"></script>
 

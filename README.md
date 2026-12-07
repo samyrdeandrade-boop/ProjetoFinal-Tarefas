@@ -89,27 +89,27 @@ Os dados serão armazenados localmente no navegador através do Local Storage, s
 
 ### 4.5. Toast Notifications
 
-- [ ] Sistema reutilizável de notificações.
-- [ ] Notificação de criação de tarefa.
-- [ ] Notificação de edição de tarefa.
-- [ ] Notificação de mudança de estado.
-- [ ] Notificação de conclusão de tarefa.
-- [ ] Notificação de exclusão de tarefa.
-- [ ] Mensagens informativas e bem-humoradas.
-- [ ] Ícones e cores de acordo com cada ação.
-- [ ] Animações suaves de entrada e saída.
-- [ ] Fechamento automático após quatro segundos.
-- [ ] Fechamento manual.
-- [ ] Barra indicadora do tempo restante.
-- [ ] Posicionamento responsivo.
+- [x] Sistema reutilizável de notificações.
+- [x] Notificação de criação de tarefa.
+- [x] Notificação de edição de tarefa.
+- [x] Notificação de mudança de estado.
+- [x] Notificação de conclusão de tarefa.
+- [x] Notificação de exclusão de tarefa.
+- [x] Mensagens informativas e bem-humoradas.
+- [x] Ícones e cores de acordo com cada ação.
+- [x] Animações suaves de entrada e saída.
+- [x] Fechamento automático após quatro segundos.
+- [x] Fechamento manual.
+- [x] Barra indicadora do tempo restante.
+- [x] Posicionamento responsivo.
 
 ### 4.6. Preferências do usuário
 
-- [ ] Modo divertido.
-- [ ] Modo profissional.
-- [ ] Modo Não Perturbe.
-- [ ] Persistência das preferências no Local Storage.
-- [ ] Apresentação de mensagens de erro importantes independentemente do modo selecionado.
+- [x] Modo divertido.
+- [x] Modo profissional.
+- [x] Modo Não Perturbe.
+- [x] Persistência das preferências no Local Storage.
+- [x] Apresentação de mensagens de erro importantes independentemente do modo selecionado.
 
 ## 5. Estados das tarefas
 

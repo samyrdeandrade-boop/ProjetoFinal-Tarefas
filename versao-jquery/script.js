@@ -57,7 +57,7 @@ $(function () {
 
             storageAvailable = false;
 
-            alert(
+            notifyError(
                 "Não foi possível recuperar as tarefas guardadas."
             );
 
@@ -68,7 +68,7 @@ $(function () {
     function saveTasks(taskList) {
 
         if (!storageAvailable) {
-            alert("O armazenamento não está disponível.");
+            notifyError("O armazenamento não está disponível.");
             return false;
         }
 
@@ -85,7 +85,7 @@ $(function () {
 
             console.error("Erro ao guardar tarefas:", error);
 
-            alert(
+            notifyError(
                 "Não foi possível guardar as alterações. Tente novamente."
             );
 
@@ -127,6 +127,34 @@ $(function () {
 
     setInterval(updateDateTime, 1000);
 
+    // VERIFICAR CONCLUSÃO DE TODAS AS TAREFAS
+
+    function areAllTasksCompleted(taskList) {
+
+        return taskList.length > 0 &&
+            taskList.every(function (task) {
+
+                return task.status === "completed";
+            });
+    }
+
+    function getCompletionNotification(action, updatedTasks) {
+
+        const wasCompleted = areAllTasksCompleted(tasks);
+
+        const isCompleted = areAllTasksCompleted(updatedTasks);
+
+        if (
+            (action === "completed" || action === "created") &&
+            !wasCompleted &&
+            isCompleted
+        ) {
+
+            return "allCompleted";
+        }
+
+        return action;
+    }
 
     // ATUALIZAÇÃO DOS DADOS
 
@@ -354,11 +382,38 @@ $(function () {
             updatedTasks = [...tasks, task];
         }
 
+        const previousTask = tasks.find(function (item) {
+
+            return item.id === editingTaskId;
+        });
+
+        let action = "created";
+
+        if (previousTask) {
+
+            action = "edited";
+
+            if (
+                previousTask.status !== "completed" &&
+                task.status === "completed"
+            ) {
+
+                action = "completed";
+            }
+        }
+
+        const notificationAction = getCompletionNotification(
+            action,
+            updatedTasks
+        );
+
         if (updateTasks(updatedTasks)) {
 
             closeTaskModal();
+
+            notifyTask(notificationAction);
         }
-    });
+            });
 
 
     // EXCLUSÃO DE TAREFAS
@@ -386,7 +441,14 @@ $(function () {
             return item.id !== taskId;
         });
 
-        return updateTasks(updatedTasks);
+        const deleted = updateTasks(updatedTasks);
+
+        if (deleted) {
+
+            notifyTask("deleted");
+        }
+
+        return deleted;
     }
 
 
@@ -419,7 +481,23 @@ $(function () {
             return item;
         });
 
-        return updateTasks(updatedTasks);
+        const action = newStatus === "completed"
+            ? "completed"
+            : "moved";
+
+        const notificationAction = getCompletionNotification(
+            action,
+            updatedTasks
+        );
+
+        const moved = updateTasks(updatedTasks);
+
+        if (moved) {
+
+            notifyTask(notificationAction);
+        }
+
+        return moved;
     }
 
 
@@ -884,5 +962,6 @@ $(function () {
     );
 
 });
+
 
 
