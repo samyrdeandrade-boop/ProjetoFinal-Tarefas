@@ -65,7 +65,7 @@ Os dados serão armazenados localmente no navegador através do Local Storage, s
 - [x] Modal reutilizável para criação e edição.
 - [ ] Visualização dos detalhes das tarefas.
 - [x] Validação dos campos do formulário.
-- [ ] Botão para seleção direta do estado.
+- [x] Botão para seleção direta do estado.
 - [x] Atualização automática dos indicadores.
 
 ### 4.4. Interações dos cartões

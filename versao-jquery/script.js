@@ -17,6 +17,12 @@ $(function () {
         "completed"
     ];
 
+    const statusLabels = {
+        todo: "Por Fazer",
+        progress: "Em Progresso",
+        completed: "Concluída"
+    };
+
 
     // LOCAL STORAGE
 
@@ -287,6 +293,87 @@ $(function () {
     }
 
 
+    // MOVIMENTAÇÃO DE TAREFAS
+
+    function moveTask(taskId, newStatus) {
+
+        if (!statuses.includes(newStatus)) {
+            return false;
+        }
+
+        const task = tasks.find(function (item) {
+            return item.id === taskId;
+        });
+
+        if (!task || task.status === newStatus) {
+            return false;
+        }
+
+        const updatedTasks = tasks.map(function (item) {
+
+            if (item.id === taskId) {
+
+                return {
+                    ...item,
+                    status: newStatus
+                };
+            }
+
+            return item;
+        });
+
+        return updateTasks(updatedTasks);
+    }
+
+
+    // MENU DE MOVIMENTAÇÃO
+
+    function createMoveMenu(task) {
+
+        const menu = $("<div>")
+            .addClass("task-move-menu")
+            .attr("id", "move-menu-" + task.id)
+            .prop("hidden", true);
+
+        const menuTitle = $("<p>")
+            .addClass("move-menu-title")
+            .text("Mover tarefa para:");
+
+        menu.append(menuTitle);
+
+        statuses.forEach(function (status) {
+
+            const isCurrentStatus = task.status === status;
+
+            const option = $("<button>")
+                .attr("type", "button")
+                .attr("data-status", status)
+                .addClass("move-option")
+                .addClass("move-option-" + status)
+                .text(statusLabels[status]);
+
+            if (isCurrentStatus) {
+
+                option
+                    .addClass("current-status")
+                    .prop("disabled", true)
+                    .text(statusLabels[status] + " ✓");
+            }
+
+            menu.append(option);
+        });
+
+        return menu;
+    }
+
+    function closeMoveMenus() {
+
+        $(".task-move-menu").prop("hidden", true);
+
+        $(".move-task").attr("aria-expanded", "false");
+    }
+
+
     // CRIAÇÃO DOS CARTÕES
 
     function createTaskCard(task) {
@@ -321,9 +408,28 @@ $(function () {
             .addClass("task-action delete-task")
             .text("Excluir");
 
-        actions.append(editButton, deleteButton);
+        const moveButton = $("<button>")
+            .attr("type", "button")
+            .attr("aria-expanded", "false")
+            .attr("aria-controls", "move-menu-" + task.id)
+            .addClass("task-action move-task")
+            .text("↔ Mover");
 
-        card.append(priority, title, description, actions);
+        const moveMenu = createMoveMenu(task);
+
+        actions.append(
+            editButton,
+            deleteButton,
+            moveButton
+        );
+
+        card.append(
+            priority,
+            title,
+            description,
+            actions,
+            moveMenu
+        );
 
         return card;
     }
@@ -337,6 +443,8 @@ $(function () {
             .closest(".task-card")
             .attr("data-id");
 
+        closeMoveMenus();
+
         openEditModal(taskId);
     });
 
@@ -346,7 +454,77 @@ $(function () {
             .closest(".task-card")
             .attr("data-id");
 
+        closeMoveMenus();
+
         deleteTask(taskId);
+    });
+
+    $(".kanban-board").on("click", ".move-task", function () {
+
+        const button = $(this);
+
+        const menu = button
+            .closest(".task-card")
+            .find(".task-move-menu");
+
+        const isOpen = !menu.prop("hidden");
+
+        closeMoveMenus();
+
+        if (!isOpen) {
+
+            menu.prop("hidden", false);
+
+            button.attr("aria-expanded", "true");
+        }
+    });
+
+    $(".kanban-board").on("click", ".move-option", function () {
+
+        const taskId = $(this)
+            .closest(".task-card")
+            .attr("data-id");
+
+        const newStatus = $(this).attr("data-status");
+
+        if (moveTask(taskId, newStatus)) {
+
+            $(".task-card").filter(function () {
+                return $(this).attr("data-id") === taskId;
+            }).find(".move-task").trigger("focus");
+        }
+    });
+
+
+    // FECHAMENTO DO MENU
+
+    $(document).on("click", function (event) {
+
+        const clickedInsideMenu = $(event.target)
+            .closest(".task-move-menu, .move-task")
+            .length > 0;
+
+        if (!clickedInsideMenu) {
+
+            closeMoveMenus();
+        }
+    });
+
+    $(document).on("keydown", function (event) {
+
+        if (event.key === "Escape") {
+
+            const openButton = $(
+                '.move-task[aria-expanded="true"]'
+            );
+
+            if (openButton.length > 0) {
+
+                closeMoveMenus();
+
+                openButton.trigger("focus");
+            }
+        }
     });
 
 

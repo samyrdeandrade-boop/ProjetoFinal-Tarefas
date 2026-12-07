@@ -640,3 +640,80 @@ select:focus-visible {
         transition: none;
     }
 }
+/* MOVE TASK BUTTON */
+
+.move-task {
+    color: var(--primary);
+}
+
+.move-task:hover,
+.move-task[aria-expanded="true"] {
+    background-color: #facc151a;
+    border-color: var(--primary);
+}
+
+/* MOVE TASK MENU */
+
+.task-move-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.task-move-menu[hidden] {
+    display: none;
+}
+
+.move-menu-title {
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.move-option {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+/* STATUS COLORS */
+
+.move-option-todo {
+    color: var(--info);
+}
+
+.move-option-progress {
+    color: var(--primary);
+}
+
+.move-option-completed {
+    color: var(--success);
+}
+
+.move-option:not(:disabled):hover {
+    background-color: var(--border);
+    border-color: currentColor;
+}
+
+.move-option.current-status {
+    border-color: currentColor;
+    cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .move-option {
+        transition: none;
+    }
+}
