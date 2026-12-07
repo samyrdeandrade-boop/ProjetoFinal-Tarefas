@@ -324,7 +324,7 @@ Os commits serão escritos em inglês, seguindo uma convenção de nomenclatura 
 - [x] Criação do fluxograma geral.
 - [x] Documentação inicial.
 - [x] Inicialização do Git.
-- [ ] Primeiro commit.
+- [x] Primeiro commit.
 
 ### Desenvolvimento
 
@@ -397,7 +397,7 @@ Em desenvolvimento.
 
 - Produto: TaskFlow Pro
 - Versão planejada: 1.0
-- Fase atual: preparação do ambiente
+- Fase atual: desenvolvimento da versão jQuery.
 - Finalidade: atividade de avaliação e portfólio profissional
 
 ---

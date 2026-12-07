@@ -1,0 +1,97 @@
+/* VARIÁVEIS GLOBAIS */
+
+:root {
+    --background: #101114;
+    --surface: #1c1e23;
+    --primary: #facc15;
+    --text: #f4f4f5;
+    --text-secondary: #a1a1aa;
+    --border: #303238;
+    --success: #4ade80;
+    --danger: #f87171;
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 25px 5%;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+/* BRAND */
+
+.brand h1 {
+    color: var(--primary);
+    font-size: 28px;
+}
+
+.brand h1 span {
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.brand p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* DATE AND TIME */
+
+.datetime {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+#clock {
+    color: var(--primary);
+    font-size: 28px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+#date {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* DASHBOARD */
+
+.dashboard {
+    width: 90%;
+    max-width: 1600px;
+    margin: 30px auto;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+    .datetime {
+        display: none;
+    }
+
+    .brand h1 {
+        font-size: 24px;
+    }
+}
