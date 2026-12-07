@@ -34,44 +34,44 @@
 
         <section class="task-summary" aria-label="Resumo das tarefas">
 
-            <button
-                type="button"
+            <button type="button"
                 class="summary-card total active"
                 data-filter="all"
-                aria-pressed="true"
-            >
+                aria-pressed="true">
+
                 <span class="summary-label">Total de tarefas</span>
                 <span id="total-count">0</span>
+
             </button>
 
-            <button
-                type="button"
+            <button type="button"
                 class="summary-card todo"
                 data-filter="todo"
-                aria-pressed="false"
-            >
+                aria-pressed="false">
+
                 <span class="summary-label">Por Fazer</span>
                 <span id="todo-count">0</span>
+
             </button>
 
-            <button
-                type="button"
+            <button type="button"
                 class="summary-card progress"
                 data-filter="progress"
-                aria-pressed="false"
-            >
+                aria-pressed="false">
+
                 <span class="summary-label">Em Progresso</span>
                 <span id="progress-count">0</span>
+
             </button>
 
-            <button
-                type="button"
+            <button type="button"
                 class="summary-card completed"
                 data-filter="completed"
-                aria-pressed="false"
-            >
+                aria-pressed="false">
+
                 <span class="summary-label">Concluídas</span>
                 <span id="completed-count">0</span>
+
             </button>
 
         </section>
@@ -130,9 +130,7 @@
 
             <section class="kanban-column" data-status="todo">
 
-                <h2 class="column-title todo-title">
-                    Por Fazer
-                </h2>
+                <h2 class="column-title todo-title">Por Fazer</h2>
 
                 <div class="task-list" id="todo-list">
                     <p class="empty-state">Nenhuma tarefa</p>
@@ -142,9 +140,7 @@
 
             <section class="kanban-column" data-status="progress">
 
-                <h2 class="column-title progress-title">
-                    Em Progresso
-                </h2>
+                <h2 class="column-title progress-title">Em Progresso</h2>
 
                 <div class="task-list" id="progress-list">
                     <p class="empty-state">Nenhuma tarefa</p>
@@ -154,9 +150,7 @@
 
             <section class="kanban-column" data-status="completed">
 
-                <h2 class="column-title completed-title">
-                    Concluída
-                </h2>
+                <h2 class="column-title completed-title">Concluída</h2>
 
                 <div class="task-list" id="completed-list">
                     <p class="empty-state">Nenhuma tarefa</p>
@@ -168,7 +162,7 @@
 
     </main>
 
-    <!-- MODAL DE TAREFAS -->
+    <!-- MODAL DE CRIAÇÃO E EDIÇÃO -->
 
     <dialog id="task-modal" class="task-modal" aria-labelledby="modal-title">
 
@@ -261,6 +255,82 @@
             </div>
 
         </form>
+
+    </dialog>
+
+    <!-- MODAL DE DETALHES -->
+
+    <dialog
+        id="details-modal"
+        class="task-modal"
+        aria-labelledby="details-modal-title"
+    >
+
+        <div class="modal-header">
+
+            <h2 id="details-modal-title">Detalhes da tarefa</h2>
+
+            <button
+                type="button"
+                id="close-details"
+                class="modal-close"
+                aria-label="Fechar detalhes"
+            >
+                &times;
+            </button>
+
+        </div>
+
+        <div class="details-content">
+
+            <h3 id="details-title" class="details-title"></h3>
+
+            <div class="details-labels">
+
+                <span id="details-priority" class="task-priority"></span>
+
+                <span id="details-status" class="details-status"></span>
+
+            </div>
+
+            <div class="details-description-group">
+
+                <h4>Descrição</h4>
+
+                <p id="details-description"></p>
+
+            </div>
+
+        </div>
+
+        <div class="modal-actions details-actions">
+
+            <button
+                type="button"
+                id="details-delete"
+                class="task-action delete-task"
+            >
+                Excluir
+            </button>
+
+            <button
+                type="button"
+                id="details-edit"
+                class="task-action edit-task"
+            >
+                Editar
+            </button>
+
+            <button
+                type="button"
+                id="details-back"
+                class="btn-primary"
+                autofocus
+            >
+                Fechar
+            </button>
+
+        </div>
 
     </dialog>
 

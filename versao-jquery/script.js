@@ -97,6 +97,8 @@ $(function () {
 
     let editingTaskId = null;
 
+    let viewingTaskId = null;
+
 
     // DATA E HORA
 
@@ -143,7 +145,7 @@ $(function () {
     }
 
 
-    // MODAL DE TAREFAS
+    // MODAL DE CRIAÇÃO E EDIÇÃO
 
     const taskModal = $("#task-modal")[0];
 
@@ -207,6 +209,96 @@ $(function () {
     $("#new-task").on("click", openTaskModal);
 
     $("#close-modal, #cancel-task").on("click", closeTaskModal);
+
+
+    // MODAL DE DETALHES
+
+    const detailsModal = $("#details-modal")[0];
+
+    function openDetailsModal(taskId) {
+
+        const task = tasks.find(function (item) {
+            return item.id === taskId;
+        });
+
+        if (!task || detailsModal.open) {
+            return;
+        }
+
+        viewingTaskId = task.id;
+
+        $("#details-title").text(task.title);
+
+        $("#details-description").text(
+            task.description || "Nenhuma descrição informada."
+        );
+
+        $("#details-priority")
+            .removeClass(
+                "priority-high priority-medium priority-low"
+            )
+            .addClass("priority-" + task.priority)
+            .text("Prioridade " + priorities[task.priority]);
+
+        $("#details-status")
+            .removeClass(
+                "details-status-todo " +
+                "details-status-progress " +
+                "details-status-completed"
+            )
+            .addClass("details-status-" + task.status)
+            .text(statusLabels[task.status]);
+
+        closeMoveMenus();
+
+        $(".task-card").filter(function () {
+            return $(this).attr("data-id") === taskId;
+        }).find(".task-title-button").trigger("focus");
+
+        detailsModal.showModal();
+    }
+
+    function closeDetailsModal() {
+
+        detailsModal.close();
+    }
+
+    detailsModal.addEventListener("close", function () {
+
+        viewingTaskId = null;
+    });
+
+    $("#close-details, #details-back").on(
+        "click",
+        closeDetailsModal
+    );
+
+    $("#details-edit").on("click", function () {
+
+        const taskId = viewingTaskId;
+
+        if (taskId === null) {
+            return;
+        }
+
+        closeDetailsModal();
+
+        openEditModal(taskId);
+    });
+
+    $("#details-delete").on("click", function () {
+
+        if (viewingTaskId === null) {
+            return;
+        }
+
+        if (deleteTask(viewingTaskId)) {
+
+            closeDetailsModal();
+
+            $(".summary-card.active").trigger("focus");
+        }
+    });
 
 
     // CRIAÇÃO E EDIÇÃO DE TAREFAS
@@ -278,7 +370,7 @@ $(function () {
         });
 
         if (!task) {
-            return;
+            return false;
         }
 
         const confirmed = confirm(
@@ -286,7 +378,7 @@ $(function () {
         );
 
         if (!confirmed) {
-            return;
+            return false;
         }
 
         const updatedTasks = tasks.filter(function (item) {
@@ -294,7 +386,7 @@ $(function () {
             return item.id !== taskId;
         });
 
-        updateTasks(updatedTasks);
+        return updateTasks(updatedTasks);
     }
 
 
@@ -393,8 +485,15 @@ $(function () {
             .text(priorities[task.priority]);
 
         const title = $("<h3>")
-            .addClass("task-title")
+            .addClass("task-title");
+
+        const titleButton = $("<button>")
+            .attr("type", "button")
+            .attr("aria-label", "Ver detalhes de " + task.title)
+            .addClass("task-title-button")
             .text(task.title);
+
+        title.append(titleButton);
 
         const description = $("<p>")
             .addClass("task-description")
@@ -509,6 +608,24 @@ $(function () {
                 $(".summary-card.active").trigger("focus");
             }
         }
+    });
+
+
+    // CLIQUE PARA VISUALIZAR DETALHES
+
+    $(".kanban-board").on("click", ".task-card", function (event) {
+
+        const clickedOnActions = $(event.target)
+            .closest(".task-actions, .task-move-menu")
+            .length > 0;
+
+        if (clickedOnActions) {
+            return;
+        }
+
+        const taskId = $(this).attr("data-id");
+
+        openDetailsModal(taskId);
     });
 
 

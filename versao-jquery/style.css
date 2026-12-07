@@ -804,3 +804,151 @@ select:focus-visible {
         font-size: 13px;
     }
 }
+/* TASK CARD INTERACTION */
+
+.task-card {
+    cursor: pointer;
+}
+
+.task-actions,
+.task-move-menu {
+    cursor: default;
+}
+
+.task-title-button {
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.task-title-button:hover {
+    color: var(--primary);
+}
+
+/* DESCRIPTION PREVIEW */
+
+.task-description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+}
+
+.task-description:empty {
+    display: none;
+}
+
+/* DETAILS MODAL */
+
+.modal-close {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    color: var(--danger);
+}
+
+.details-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-bottom: 24px;
+}
+
+.details-title {
+    color: var(--text);
+    font-size: 24px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.details-labels {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.details-status {
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.details-status-todo {
+    background-color: #60a5fa1a;
+    color: var(--info);
+}
+
+.details-status-progress {
+    background-color: #facc151a;
+    color: var(--primary);
+}
+
+.details-status-completed {
+    background-color: #4ade801a;
+    color: var(--success);
+}
+
+/* FULL DESCRIPTION */
+
+.details-description-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.details-description-group h4 {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#details-description {
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* DETAILS ACTIONS */
+
+.details-actions {
+    align-items: stretch;
+    flex-wrap: wrap;
+}
+
+.details-actions .task-action {
+    padding: 12px 16px;
+}
+
+@media (max-width: 480px) {
+
+    .details-title {
+        font-size: 20px;
+    }
+
+    .details-description-group {
+        padding: 14px;
+    }
+
+    .details-actions button {
+        flex: 1;
+    }
+}

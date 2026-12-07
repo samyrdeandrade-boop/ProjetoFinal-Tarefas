@@ -66,10 +66,12 @@ Os dados serão armazenados localmente no navegador através do Local Storage, s
 ### 4.3. Gerenciamento de tarefas
 
 - [x] Modal reutilizável para criação e edição.
-- [ ] Visualização dos detalhes das tarefas.
+- [x] Visualização dos detalhes das tarefas.
 - [x] Validação dos campos do formulário.
 - [x] Botão para seleção direta do estado.
 - [x] Atualização automática dos indicadores.
+- [x] Descrição resumida nos cartões.
+- [x] Acesso aos detalhes através do teclado.
 
 ### 4.4. Interações dos cartões
 
@@ -80,7 +82,7 @@ Os dados serão armazenados localmente no navegador através do Local Storage, s
 - [ ] Destaque visual da coluna de destino.
 - [ ] Efeito de encaixe suave entre colunas.
 - [ ] Retorno à posição original em caso de movimento inválido.
-- [ ] Clique simples para visualizar os detalhes.
+- [x] Clique simples para visualizar os detalhes.
 - [ ] Toque prolongado para ativar o arraste no mobile.
 - [ ] Clique duplo para avançar ao próximo estado.
 - [ ] Mensagem informativa ao tentar avançar uma tarefa concluída.
