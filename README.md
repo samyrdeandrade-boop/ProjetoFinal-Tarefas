@@ -345,9 +345,18 @@ Desenvolvimento
 - [x] Animação de encaixe e retorno dos cartões.
 - [x] Rolagem automática durante o arraste.
 - [x] Limpeza de eventos e temporizadores.
-- [ ] Validação do toque prolongado em dispositivo móvel físico.
-- [ ] Sistema de notificações.
-- [ ] Preferências do usuário.
+- [x] Validação do toque prolongado em dispositivo móvel físico.
+- [x] Sistema de notificações.
+- [x] Preferências do usuário.
+- [x] Banco de 120 mensagens motivacionais.
+- [x] Modos Profissional, Divertido e Não Perturbe.
+- [x] Celebração especial de todas as tarefas concluídas.
+- [x] Persistência das preferências no Local Storage.
+- [x] Custom Hook useNotifications.
+- [x] Componentes reutilizáveis Toast e ToastContainer.
+- [x] Compartilhamento de notificações através da Context API.
+- [x] Tratamento de erros de armazenamento.
+- [x] Preservação dos dados anteriores em caso de falha de gravação.
 - [ ] Validação da responsividade.
 - [ ] Revisão e testes finais.
 - [ ] Build de produção.

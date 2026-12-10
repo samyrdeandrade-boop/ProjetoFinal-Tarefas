@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-function Header() {
+function Header({ onOpenPreferences }) {
     const [now, setNow] = useState(new Date());
     useEffect(() => {
         const interval = setInterval(() => {
@@ -38,6 +38,7 @@ function Header() {
                     className="preferences-button"
                     aria-label="Preferências"
                     title="Preferências"
+                    onClick={onOpenPreferences}
                 >
                     ⚙
                 </button>
