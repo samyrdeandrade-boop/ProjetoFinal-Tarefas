@@ -339,7 +339,13 @@ Desenvolvimento
 - [x] Combinação simultânea dos filtros.
 - [x] Contador dinâmico de resultados.
 - [x] Inputs controlados pelo estado do React.
-- [ ] Drag and Drop e efeito Post-it.
+- [x] Drag and Drop e efeito Post-it.
+- [x] Custom Hook useTaskDrag.
+- [x] Destaque visual da coluna de destino.
+- [x] Animação de encaixe e retorno dos cartões.
+- [x] Rolagem automática durante o arraste.
+- [x] Limpeza de eventos e temporizadores.
+- [ ] Validação do toque prolongado em dispositivo móvel físico.
 - [ ] Sistema de notificações.
 - [ ] Preferências do usuário.
 - [ ] Validação da responsividade.

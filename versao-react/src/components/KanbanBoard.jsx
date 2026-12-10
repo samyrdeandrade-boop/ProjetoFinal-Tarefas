@@ -1,4 +1,8 @@
+import { useRef } from "react";
+
 import KanbanColumn from "./KanbanColumn.jsx";
+
+import useTaskDrag from "../hooks/useTaskDrag.js";
 
 function KanbanBoard({
     tasks,
@@ -9,6 +13,19 @@ function KanbanBoard({
     onMove,
     onDetails
 }) {
+
+    const boardRef = useRef(null);
+
+    useTaskDrag(boardRef, (taskId, newStatus) => {
+
+        const task = tasks.find(
+            item => String(item.id) === taskId
+        );
+
+        if (task) {
+            onMove(task.id, newStatus);
+        }
+    });
 
     const columns = [
         { title: "Por Fazer", status: "todo" },
@@ -23,6 +40,7 @@ function KanbanBoard({
 
     return (
         <section
+            ref={boardRef}
             className={`kanban-board ${
                 statusFilter !== "all" ? "single-column" : ""
             }`}
