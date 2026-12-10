@@ -311,6 +311,33 @@ Desenvolvimento
 - [ ] Versão React.
 - [ ] Versão Angular.
 - [ ] Padronização visual e funcional.
+
+### Desenvolvimento da versão React
+
+- [x] Configuração do ambiente React com Vite.
+- [x] Reaproveitamento da identidade visual da versão jQuery.
+- [x] Estrutura de componentes reutilizáveis.
+- [x] Cabeçalho com data e relógio em tempo real.
+- [x] Dashboard com indicadores dinâmicos.
+- [x] Estrutura da barra de pesquisa e filtros.
+- [x] Organização das tarefas em colunas Kanban.
+- [x] Gerenciamento de estado com useState.
+- [x] Comunicação entre componentes através de props.
+- [x] Renderização dinâmica e condicional.
+- [x] Formulário de criação de tarefas.
+- [x] Persistência no Local Storage com useEffect.
+- [ ] Edição de tarefas.
+- [ ] Exclusão de tarefas.
+- [ ] Movimentação de tarefas.
+- [ ] Visualização dos detalhes.
+- [ ] Pesquisa e filtros funcionais.
+- [ ] Ordenação por prioridade.
+- [ ] Drag and Drop e efeito Post-it.
+- [ ] Sistema de notificações.
+- [ ] Preferências do usuário.
+- [ ] Validação da responsividade.
+- [ ] Revisão e testes finais.
+- [ ] Build de produção.
 Controle de qualidade — jQuery
 Testes funcionais realizados durante o desenvolvimento no Chrome, com confirmação do autor:
 - [x] Criação de tarefas e validação do formulário.
