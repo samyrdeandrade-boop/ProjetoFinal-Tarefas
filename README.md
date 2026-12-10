@@ -332,8 +332,13 @@ Desenvolvimento
 - [x] Visualização dos detalhes.
 - [x] Componente reutilizável de modal.
 - [x] Confirmação personalizada de exclusão.
-- [ ] Pesquisa e filtros funcionais.
-- [ ] Ordenação por prioridade.
+- [x] Pesquisa e filtros funcionais.
+- [x] Ordenação por prioridade.
+- [x] Indicadores interativos do Dashboard.
+- [x] Pesquisa independente de acentos e maiúsculas.
+- [x] Combinação simultânea dos filtros.
+- [x] Contador dinâmico de resultados.
+- [x] Inputs controlados pelo estado do React.
 - [ ] Drag and Drop e efeito Post-it.
 - [ ] Sistema de notificações.
 - [ ] Preferências do usuário.

@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import "./App.css";
 
@@ -10,6 +11,12 @@ import TaskDetails from "./components/TaskDetails.jsx";
 import DeleteConfirm from "./components/DeleteConfirm.jsx";
 
 const STORAGE_KEY = "taskflow-pro-react-tasks";
+
+const PRIORITY_ORDER = {
+    high: 1,
+    medium: 2,
+    low: 3
+};
 
 // RECUPERAR TAREFAS
 
@@ -36,6 +43,16 @@ function loadTasks() {
     }
 }
 
+// NORMALIZAÇÃO DO TEXTO
+
+function normalizeText(text) {
+    return String(text ?? "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+}
+
 function App() {
 
     // ESTADOS
@@ -44,9 +61,47 @@ function App() {
 
     const [modal, setModal] = useState(null);
 
+    const [searchTerm, setSearchTerm] = useState("");
+
+    const [priorityFilter, setPriorityFilter] = useState("all");
+
+    const [statusFilter, setStatusFilter] = useState("all");
+
     const selectedTask = tasks?.find(
         task => task.id === modal?.taskId
     );
+
+    // PESQUISA, FILTROS E ORDENAÇÃO
+
+    const normalizedSearch = normalizeText(searchTerm);
+
+    const hasFilters =
+        normalizedSearch !== "" ||
+        priorityFilter !== "all";
+
+    const filteredTasks = (tasks ?? [])
+        .filter(task => {
+
+            const matchesSearch =
+                normalizeText(task.title).includes(normalizedSearch) ||
+                normalizeText(task.description).includes(normalizedSearch);
+
+            const matchesPriority =
+                priorityFilter === "all" ||
+                task.priority === priorityFilter;
+
+            const matchesStatus =
+                statusFilter === "all" ||
+                task.status === statusFilter;
+
+            return matchesSearch &&
+                   matchesPriority &&
+                   matchesStatus;
+        })
+        .sort((a, b) =>
+            PRIORITY_ORDER[a.priority] -
+            PRIORITY_ORDER[b.priority]
+        );
 
     // PERSISTÊNCIA DOS DADOS
 
@@ -184,12 +239,29 @@ function App() {
                     </p>
                 )}
 
-                <Dashboard tasks={tasks ?? []} />
+                <Dashboard
+                    tasks={tasks ?? []}
+                    statusFilter={statusFilter}
+                    onStatusChange={setStatusFilter}
+                />
 
-                <Toolbar onNewTask={openTaskForm} />
+                <Toolbar
+                    onNewTask={openTaskForm}
+                    searchTerm={searchTerm}
+                    onSearchChange={setSearchTerm}
+                    priorityFilter={priorityFilter}
+                    onPriorityChange={setPriorityFilter}
+                />
+
+                <p className="filter-results" role="status">
+                    A mostrar {filteredTasks.length} de{" "}
+                    {tasks?.length ?? 0} tarefas.
+                </p>
 
                 <KanbanBoard
-                    tasks={tasks ?? []}
+                    tasks={filteredTasks}
+                    statusFilter={statusFilter}
+                    hasFilters={hasFilters}
                     onEdit={openEditForm}
                     onDelete={openDeleteConfirm}
                     onMove={moveTask}

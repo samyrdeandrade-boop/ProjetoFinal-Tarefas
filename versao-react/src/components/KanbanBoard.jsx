@@ -1,6 +1,14 @@
 import KanbanColumn from "./KanbanColumn.jsx";
 
-function KanbanBoard({ tasks, onEdit, onDelete, onMove, onDetails }) {
+function KanbanBoard({
+    tasks,
+    statusFilter,
+    hasFilters,
+    onEdit,
+    onDelete,
+    onMove,
+    onDetails
+}) {
 
     const columns = [
         { title: "Por Fazer", status: "todo" },
@@ -8,10 +16,19 @@ function KanbanBoard({ tasks, onEdit, onDelete, onMove, onDetails }) {
         { title: "Concluídas", status: "completed" }
     ];
 
-    return (
-        <section className="kanban-board">
+    const visibleColumns = columns.filter(column =>
+        statusFilter === "all" ||
+        column.status === statusFilter
+    );
 
-            {columns.map(column => (
+    return (
+        <section
+            className={`kanban-board ${
+                statusFilter !== "all" ? "single-column" : ""
+            }`}
+        >
+
+            {visibleColumns.map(column => (
                 <KanbanColumn
                     key={column.status}
                     title={column.title}
@@ -19,6 +36,7 @@ function KanbanBoard({ tasks, onEdit, onDelete, onMove, onDetails }) {
                     tasks={tasks.filter(
                         task => task.status === column.status
                     )}
+                    hasFilters={hasFilters}
                     onEdit={onEdit}
                     onDelete={onDelete}
                     onMove={onMove}

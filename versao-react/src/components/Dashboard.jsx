@@ -1,42 +1,47 @@
 import SummaryCard from "./SummaryCard.jsx";
 
-function Dashboard({ tasks }) {
+function Dashboard({ tasks, statusFilter, onStatusChange }) {
 
-    const total = tasks.length;
-
-    const todo = tasks.filter(task => task.status === "todo").length;
-
-    const progress = tasks.filter(task => task.status === "progress").length;
-
-    const completed = tasks.filter(task => task.status === "completed").length;
+    const indicators = [
+        {
+            label: "Total de tarefas",
+            status: "total",
+            filter: "all",
+            count: tasks.length
+        },
+        {
+            label: "Por Fazer",
+            status: "todo",
+            filter: "todo",
+            count: tasks.filter(task => task.status === "todo").length
+        },
+        {
+            label: "Em Progresso",
+            status: "progress",
+            filter: "progress",
+            count: tasks.filter(task => task.status === "progress").length
+        },
+        {
+            label: "Concluídas",
+            status: "completed",
+            filter: "completed",
+            count: tasks.filter(task => task.status === "completed").length
+        }
+    ];
 
     return (
         <section className="task-summary">
 
-            <SummaryCard
-                label="Total de tarefas"
-                count={total}
-                status="total"
-                active={true}
-            />
-
-            <SummaryCard
-                label="Por Fazer"
-                count={todo}
-                status="todo"
-            />
-
-            <SummaryCard
-                label="Em Progresso"
-                count={progress}
-                status="progress"
-            />
-
-            <SummaryCard
-                label="Concluídas"
-                count={completed}
-                status="completed"
-            />
+            {indicators.map(indicator => (
+                <SummaryCard
+                    key={indicator.status}
+                    label={indicator.label}
+                    count={indicator.count}
+                    status={indicator.status}
+                    active={statusFilter === indicator.filter}
+                    onClick={() => onStatusChange(indicator.filter)}
+                />
+            ))}
 
         </section>
     );

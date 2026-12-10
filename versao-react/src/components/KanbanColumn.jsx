@@ -4,6 +4,7 @@ function KanbanColumn({
     title,
     status,
     tasks,
+    hasFilters,
     onEdit,
     onDelete,
     onMove,
@@ -22,8 +23,15 @@ function KanbanColumn({
             <div className="task-list" id={`${status}-list`}>
 
                 {tasks.length === 0 ? (
-                    <p className="empty-state">Nenhuma tarefa</p>
+
+                    <p className="empty-state">
+                        {hasFilters
+                            ? "Nenhuma tarefa encontrada"
+                            : "Nenhuma tarefa"}
+                    </p>
+
                 ) : (
+
                     tasks.map(task => (
                         <TaskCard
                             key={task.id}
@@ -34,6 +42,7 @@ function KanbanColumn({
                             onDetails={onDetails}
                         />
                     ))
+
                 )}
 
             </div>
