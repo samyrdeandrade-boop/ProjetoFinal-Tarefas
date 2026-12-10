@@ -357,9 +357,17 @@ Desenvolvimento
 - [x] Compartilhamento de notificações através da Context API.
 - [x] Tratamento de erros de armazenamento.
 - [x] Preservação dos dados anteriores em caso de falha de gravação.
-- [ ] Validação da responsividade.
-- [ ] Revisão e testes finais.
-- [ ] Build de produção.
+- [x] Validação da responsividade.
+- [x] Ícones SVG reutilizáveis.
+- [x] Limpeza dos arquivos demonstrativos.
+- [x] Validação da responsividade em navegador.
+- [x] Revisão do código com ESLint.
+- [x] Build de produção.
+- [x] Teste da versão de produção.
+- [x] Documentação específica da versão React.
+- [ ] Validação em dispositivo móvel físico.
+- [ ] Testes entre diferentes navegadores.
+- [ ] Simulação de falhas de armazenamento.
 Controle de qualidade — jQuery
 Testes funcionais realizados durante o desenvolvimento no Chrome, com confirmação do autor:
 - [x] Criação de tarefas e validação do formulário.

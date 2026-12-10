@@ -1,4 +1,5 @@
 import Modal from "./Modal.jsx";
+import ActionIcon from "./ActionIcon.jsx";
 
 function DeleteConfirm({ task, onConfirm, onClose }) {
     return (
@@ -7,29 +8,19 @@ function DeleteConfirm({ task, onConfirm, onClose }) {
             className="delete-modal"
             titleId="delete-modal-title"
         >
-
             <div className="modal-header">
-                <h2 id="delete-modal-title">
-                    Excluir tarefa?
-                </h2>
+                <h2 id="delete-modal-title">Excluir tarefa?</h2>
             </div>
 
             <div className="delete-content">
-
                 <p>Deseja realmente excluir a tarefa abaixo?</p>
 
-                <strong id="delete-task-title">
-                    {task.title}
-                </strong>
+                <strong id="delete-task-title">{task.title}</strong>
 
-                <p id="delete-warning">
-                    Esta ação não poderá ser desfeita.
-                </p>
-
+                <p id="delete-warning">Esta ação não poderá ser desfeita.</p>
             </div>
 
             <div className="modal-actions">
-
                 <button
                     type="button"
                     className="btn-secondary"
@@ -44,11 +35,10 @@ function DeleteConfirm({ task, onConfirm, onClose }) {
                     className="btn-danger"
                     onClick={() => onConfirm(task.id)}
                 >
-                    Excluir tarefa
+                    <ActionIcon type="delete" />
+                    <span>Excluir tarefa</span>
                 </button>
-
             </div>
-
         </Modal>
     );
 }

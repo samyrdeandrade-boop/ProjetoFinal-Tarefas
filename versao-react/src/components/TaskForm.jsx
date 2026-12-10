@@ -1,5 +1,16 @@
 import Modal from "./Modal.jsx";
 
+function generateTaskId() {
+    if (typeof crypto.randomUUID === "function") {
+        return crypto.randomUUID();
+    }
+
+    return Array.from(
+        crypto.getRandomValues(new Uint8Array(16)),
+        byte => byte.toString(16).padStart(2, "0")
+    ).join("");
+}
+
 function TaskForm({ task, onSave, onClose }) {
     const isEditing = Boolean(task);
 
@@ -19,7 +30,7 @@ function TaskForm({ task, onSave, onClose }) {
         }
 
         const updatedTask = {
-            id: task?.id ?? crypto.randomUUID(),
+            id: task?.id ?? generateTaskId(),
             title: title,
             description: formData.get("description").trim(),
             priority: formData.get("priority"),

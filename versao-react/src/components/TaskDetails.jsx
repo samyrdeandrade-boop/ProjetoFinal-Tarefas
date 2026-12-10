@@ -1,27 +1,23 @@
 import Modal from "./Modal.jsx";
+import ActionIcon from "./ActionIcon.jsx";
 
 function TaskDetails({ task, onClose, onEdit, onDelete }) {
-
     const priorities = {
         high: "Alta",
         medium: "Média",
-        low: "Baixa"
+        low: "Baixa",
     };
 
     const statuses = {
         todo: "Por Fazer",
         progress: "Em Progresso",
-        completed: "Concluída"
+        completed: "Concluída",
     };
 
     return (
         <Modal onClose={onClose} titleId="details-modal-title">
-
             <div className="modal-header">
-
-                <h2 id="details-modal-title">
-                    Detalhes da tarefa
-                </h2>
+                <h2 id="details-modal-title">Detalhes da tarefa</h2>
 
                 <button
                     type="button"
@@ -31,20 +27,13 @@ function TaskDetails({ task, onClose, onEdit, onDelete }) {
                 >
                     ×
                 </button>
-
             </div>
 
             <div className="details-content">
-
-                <h3 className="details-title">
-                    {task.title}
-                </h3>
+                <h3 className="details-title">{task.title}</h3>
 
                 <div className="details-labels">
-
-                    <span
-                        className={`task-priority priority-${task.priority}`}
-                    >
+                    <span className={`task-priority priority-${task.priority}`}>
                         Prioridade {priorities[task.priority]}
                     </span>
 
@@ -53,29 +42,25 @@ function TaskDetails({ task, onClose, onEdit, onDelete }) {
                     >
                         {statuses[task.status]}
                     </span>
-
                 </div>
 
                 <div className="details-description-group">
-
                     <h4>Descrição</h4>
 
                     <p id="details-description">
                         {task.description || "Nenhuma descrição informada."}
                     </p>
-
                 </div>
-
             </div>
 
             <div className="modal-actions details-actions">
-
                 <button
                     type="button"
                     className="task-action delete-task"
                     onClick={() => onDelete(task)}
                 >
-                    Excluir
+                    <ActionIcon type="delete" />
+                    <span>Excluir</span>
                 </button>
 
                 <button
@@ -83,7 +68,8 @@ function TaskDetails({ task, onClose, onEdit, onDelete }) {
                     className="task-action edit-task"
                     onClick={() => onEdit(task)}
                 >
-                    Editar
+                    <ActionIcon type="edit" />
+                    <span>Editar</span>
                 </button>
 
                 <button
@@ -94,9 +80,7 @@ function TaskDetails({ task, onClose, onEdit, onDelete }) {
                 >
                     Fechar
                 </button>
-
             </div>
-
         </Modal>
     );
 }

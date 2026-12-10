@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
+import ActionIcon from "./ActionIcon.jsx";
 
 function TaskCard({ task, onEdit, onDelete, onMove, onDetails }) {
-
     const [isMoveOpen, setIsMoveOpen] = useState(false);
 
     const cardRef = useRef(null);
@@ -10,13 +10,13 @@ function TaskCard({ task, onEdit, onDelete, onMove, onDetails }) {
     const priorities = {
         high: "Alta",
         medium: "Média",
-        low: "Baixa"
+        low: "Baixa",
     };
 
     const statuses = {
         todo: "Por Fazer",
         progress: "Em Progresso",
-        completed: "Concluída"
+        completed: "Concluída",
     };
 
     // FECHAMENTO DO MENU DE MOVIMENTAÇÃO
@@ -43,17 +43,10 @@ function TaskCard({ task, onEdit, onDelete, onMove, onDetails }) {
         document.addEventListener("keydown", handleEscape);
 
         return () => {
-            document.removeEventListener(
-                "pointerdown",
-                handleOutsideClick
-            );
+            document.removeEventListener("pointerdown", handleOutsideClick);
 
-            document.removeEventListener(
-                "keydown",
-                handleEscape
-            );
+            document.removeEventListener("keydown", handleEscape);
         };
-
     }, [isMoveOpen]);
 
     function handleMove(status) {
@@ -72,7 +65,6 @@ function TaskCard({ task, onEdit, onDelete, onMove, onDetails }) {
                 onDetails(task);
             }}
         >
-
             <span className={`task-priority priority-${task.priority}`}>
                 {priorities[task.priority]}
             </span>
@@ -87,15 +79,12 @@ function TaskCard({ task, onEdit, onDelete, onMove, onDetails }) {
                 </button>
             </h3>
 
-            <p className="task-description">
-                {task.description}
-            </p>
+            <p className="task-description">{task.description}</p>
 
             <div
                 className="task-actions"
                 onClick={(event) => event.stopPropagation()}
             >
-
                 <button
                     type="button"
                     className="task-action edit-task"
@@ -104,7 +93,8 @@ function TaskCard({ task, onEdit, onDelete, onMove, onDetails }) {
                         onEdit(task);
                     }}
                 >
-                    Editar
+                    <ActionIcon type="edit" />
+                    <span>Editar</span>
                 </button>
 
                 <button
@@ -115,7 +105,8 @@ function TaskCard({ task, onEdit, onDelete, onMove, onDetails }) {
                         onDelete(task);
                     }}
                 >
-                    Excluir
+                    <ActionIcon type="delete" />
+                    <span>Excluir</span>
                 </button>
 
                 <button
@@ -124,11 +115,11 @@ function TaskCard({ task, onEdit, onDelete, onMove, onDetails }) {
                     className="task-action move-task"
                     aria-expanded={isMoveOpen}
                     aria-controls={`move-menu-${task.id}`}
-                    onClick={() => setIsMoveOpen(previous => !previous)}
+                    onClick={() => setIsMoveOpen((previous) => !previous)}
                 >
-                    ↔ Mover
+                    <ActionIcon type="move" />
+                    <span>Mover</span>
                 </button>
-
             </div>
 
             <div
@@ -137,10 +128,7 @@ function TaskCard({ task, onEdit, onDelete, onMove, onDetails }) {
                 hidden={!isMoveOpen}
                 onClick={(event) => event.stopPropagation()}
             >
-
-                <p className="move-menu-title">
-                    Mover tarefa para:
-                </p>
+                <p className="move-menu-title">Mover tarefa para:</p>
 
                 {Object.entries(statuses).map(([status, label]) => (
                     <button
@@ -155,9 +143,7 @@ function TaskCard({ task, onEdit, onDelete, onMove, onDetails }) {
                         {task.status === status ? " ✓" : ""}
                     </button>
                 ))}
-
             </div>
-
         </article>
     );
 }
