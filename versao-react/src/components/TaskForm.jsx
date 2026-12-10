@@ -1,21 +1,12 @@
-import { useEffect, useRef } from "react";
+import Modal from "./Modal.jsx";
 
-function TaskForm({ onSave, onClose }) {
-    const modalRef = useRef(null);
-
-    useEffect(() => {
-        const modal = modalRef.current;
-
-        modal.showModal();
-
-        return () => modal.close();
-    }, []);
+function TaskForm({ task, onSave, onClose }) {
+    const isEditing = Boolean(task);
 
     function handleSubmit(event) {
         event.preventDefault();
 
         const formData = new FormData(event.currentTarget);
-
         const title = formData.get("title").trim();
 
         if (!title) {
@@ -27,29 +18,24 @@ function TaskForm({ onSave, onClose }) {
             return;
         }
 
-        const task = {
-            id: crypto.randomUUID(),
+        const updatedTask = {
+            id: task?.id ?? crypto.randomUUID(),
             title: title,
             description: formData.get("description").trim(),
             priority: formData.get("priority"),
             status: formData.get("status")
         };
 
-        onSave(task);
+        onSave(updatedTask);
     }
 
     return (
-        <dialog
-            ref={modalRef}
-            className="task-modal"
-            aria-labelledby="modal-title"
-            onCancel={(event) => {
-                event.preventDefault();
-                onClose();
-            }}
-        >
+        <Modal onClose={onClose} titleId="modal-title">
+
             <div className="modal-header">
-                <h2 id="modal-title">Nova tarefa</h2>
+                <h2 id="modal-title">
+                    {isEditing ? "Editar tarefa" : "Nova tarefa"}
+                </h2>
 
                 <button
                     type="button"
@@ -70,6 +56,7 @@ function TaskForm({ onSave, onClose }) {
                         type="text"
                         id="task-title"
                         name="title"
+                        defaultValue={task?.title ?? ""}
                         placeholder="Digite o título da tarefa..."
                         onInput={(event) =>
                             event.currentTarget.setCustomValidity("")
@@ -80,12 +67,15 @@ function TaskForm({ onSave, onClose }) {
                 </div>
 
                 <div className="form-group">
-                    <label htmlFor="task-description">Descrição</label>
+                    <label htmlFor="task-description">
+                        Descrição
+                    </label>
 
                     <textarea
                         id="task-description"
                         name="description"
                         rows={4}
+                        defaultValue={task?.description ?? ""}
                         placeholder="Descreva a tarefa..."
                     />
                 </div>
@@ -93,12 +83,14 @@ function TaskForm({ onSave, onClose }) {
                 <div className="form-row">
 
                     <div className="form-group">
-                        <label htmlFor="task-priority">Prioridade</label>
+                        <label htmlFor="task-priority">
+                            Prioridade
+                        </label>
 
                         <select
                             id="task-priority"
                             name="priority"
-                            defaultValue="medium"
+                            defaultValue={task?.priority ?? "medium"}
                         >
                             <option value="low">Baixa</option>
                             <option value="medium">Média</option>
@@ -112,7 +104,7 @@ function TaskForm({ onSave, onClose }) {
                         <select
                             id="task-status"
                             name="status"
-                            defaultValue="todo"
+                            defaultValue={task?.status ?? "todo"}
                         >
                             <option value="todo">Por Fazer</option>
                             <option value="progress">Em Progresso</option>
@@ -133,12 +125,16 @@ function TaskForm({ onSave, onClose }) {
                     </button>
 
                     <button type="submit" className="btn-primary">
-                        Guardar tarefa
+                        {isEditing
+                            ? "Guardar alterações"
+                            : "Guardar tarefa"}
                     </button>
 
                 </div>
+
             </form>
-        </dialog>
+
+        </Modal>
     );
 }
 

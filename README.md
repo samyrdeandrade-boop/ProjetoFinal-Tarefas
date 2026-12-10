@@ -326,10 +326,12 @@ Desenvolvimento
 - [x] Renderização dinâmica e condicional.
 - [x] Formulário de criação de tarefas.
 - [x] Persistência no Local Storage com useEffect.
-- [ ] Edição de tarefas.
-- [ ] Exclusão de tarefas.
-- [ ] Movimentação de tarefas.
-- [ ] Visualização dos detalhes.
+- [x] Edição de tarefas.
+- [x] Exclusão de tarefas.
+- [x] Movimentação de tarefas.
+- [x] Visualização dos detalhes.
+- [x] Componente reutilizável de modal.
+- [x] Confirmação personalizada de exclusão.
 - [ ] Pesquisa e filtros funcionais.
 - [ ] Ordenação por prioridade.
 - [ ] Drag and Drop e efeito Post-it.

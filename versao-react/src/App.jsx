@@ -6,8 +6,12 @@ import Dashboard from "./components/Dashboard.jsx";
 import Toolbar from "./components/Toolbar.jsx";
 import KanbanBoard from "./components/KanbanBoard.jsx";
 import TaskForm from "./components/TaskForm.jsx";
+import TaskDetails from "./components/TaskDetails.jsx";
+import DeleteConfirm from "./components/DeleteConfirm.jsx";
 
 const STORAGE_KEY = "taskflow-pro-react-tasks";
+
+// RECUPERAR TAREFAS
 
 function loadTasks() {
     try {
@@ -34,9 +38,15 @@ function loadTasks() {
 
 function App() {
 
+    // ESTADOS
+
     const [tasks, setTasks] = useState(loadTasks);
 
-    const [isFormOpen, setIsFormOpen] = useState(false);
+    const [modal, setModal] = useState(null);
+
+    const selectedTask = tasks?.find(
+        task => task.id === modal?.taskId
+    );
 
     // PERSISTÊNCIA DOS DADOS
 
@@ -59,29 +69,104 @@ function App() {
 
     }, [tasks]);
 
-    // CONTROLE DO FORMULÁRIO
+    // CONTROLE DOS MODAIS
 
     function openTaskForm() {
         if (tasks === null) {
             return;
         }
 
-        setIsFormOpen(true);
+        setModal({
+            type: "form",
+            taskId: null
+        });
     }
 
-    function closeTaskForm() {
-        setIsFormOpen(false);
+    function openEditForm(task) {
+        setModal({
+            type: "form",
+            taskId: task.id
+        });
     }
 
-    // CRIAÇÃO DE TAREFAS
+    function openTaskDetails(task) {
+        setModal({
+            type: "details",
+            taskId: task.id
+        });
+    }
 
-    function createTask(task) {
-        setTasks(previousTasks => [
-            ...previousTasks,
-            task
-        ]);
+    function openDeleteConfirm(task) {
+        setModal({
+            type: "delete",
+            taskId: task.id,
+            returnToDetails: modal?.type === "details"
+        });
+    }
 
-        closeTaskForm();
+    function closeModal() {
+        setModal(null);
+    }
+
+    function cancelDelete() {
+        if (modal?.returnToDetails && selectedTask) {
+            openTaskDetails(selectedTask);
+        } else {
+            closeModal();
+        }
+    }
+
+    // CRIAÇÃO E EDIÇÃO
+
+    function saveTask(task) {
+        setTasks(previousTasks => {
+
+            const exists = previousTasks.some(
+                item => item.id === task.id
+            );
+
+            if (exists) {
+                return previousTasks.map(item =>
+                    item.id === task.id ? task : item
+                );
+            }
+
+            return [...previousTasks, task];
+        });
+
+        closeModal();
+    }
+
+    // EXCLUSÃO
+
+    function deleteTask(taskId) {
+        setTasks(previousTasks =>
+            previousTasks.filter(task => task.id !== taskId)
+        );
+
+        closeModal();
+    }
+
+    // MOVIMENTAÇÃO
+
+    function moveTask(taskId, newStatus) {
+        const validStatuses = [
+            "todo",
+            "progress",
+            "completed"
+        ];
+
+        if (!validStatuses.includes(newStatus)) {
+            return;
+        }
+
+        setTasks(previousTasks =>
+            previousTasks.map(task =>
+                task.id === taskId
+                    ? { ...task, status: newStatus }
+                    : task
+            )
+        );
     }
 
     // INTERFACE
@@ -103,16 +188,42 @@ function App() {
 
                 <Toolbar onNewTask={openTaskForm} />
 
-                <KanbanBoard tasks={tasks ?? []} />
+                <KanbanBoard
+                    tasks={tasks ?? []}
+                    onEdit={openEditForm}
+                    onDelete={openDeleteConfirm}
+                    onMove={moveTask}
+                    onDetails={openTaskDetails}
+                />
 
             </main>
 
-            {isFormOpen && (
+            {modal?.type === "form" && (
                 <TaskForm
-                    onSave={createTask}
-                    onClose={closeTaskForm}
+                    key={modal.taskId ?? "new"}
+                    task={selectedTask}
+                    onSave={saveTask}
+                    onClose={closeModal}
                 />
             )}
+
+            {modal?.type === "details" && selectedTask && (
+                <TaskDetails
+                    task={selectedTask}
+                    onEdit={openEditForm}
+                    onDelete={openDeleteConfirm}
+                    onClose={closeModal}
+                />
+            )}
+
+            {modal?.type === "delete" && selectedTask && (
+                <DeleteConfirm
+                    task={selectedTask}
+                    onConfirm={deleteTask}
+                    onClose={cancelDelete}
+                />
+            )}
+
         </>
     );
 }
