@@ -46,10 +46,6 @@ function Toolbar({
 
                 </div>
 
-                <button type="submit" className="btn-secondary">
-                    Pesquisar
-                </button>
-
             </form>
 
             <select
