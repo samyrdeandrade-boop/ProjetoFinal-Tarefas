@@ -1,6 +1,8 @@
 <section
+    appTaskDrag
     class="kanban-board"
     [class.single-column]="taskService.statusFilter() !== 'all'"
+    (taskDrop)="move.emit($event)"
 >
 
     @for (column of visibleColumns(); track column.status) {

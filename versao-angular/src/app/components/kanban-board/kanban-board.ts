@@ -8,11 +8,12 @@ import {
 import { Task as TaskService } from '../../services/task';
 import { Task, TaskStatus } from '../../models/task';
 import { KanbanColumn } from '../kanban-column/kanban-column';
+import { TaskDrag } from '../../directives/task-drag';
 
 @Component({
     selector: 'app-kanban-board',
     standalone: true,
-    imports: [KanbanColumn],
+    imports: [KanbanColumn, TaskDrag],
     templateUrl: './kanban-board.html',
     styleUrl: './kanban-board.css',
     host: {

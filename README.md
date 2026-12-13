@@ -446,6 +446,21 @@ Exemplos
 - [x] Validação funcional das operações CRUD.
 - [x] Validação da persistência após atualização da página.
 - [x] Build intermediário sem erros ou avisos.
+- [x] Diretiva Standalone reutilizável para Drag and Drop.
+- [x] Adaptação da lógica de arraste do React para TypeScript.
+- [x] Drag and Drop no desktop.
+- [x] Drag and Drop no simulador mobile do Chrome.
+- [x] Toque prolongado de 450 ms.
+- [x] Efeito visual de Post-it.
+- [x] Destaque da coluna de destino.
+- [x] Animação de encaixe e retorno dos cartões.
+- [x] Rolagem automática durante o arraste.
+- [x] Cancelamento do arraste com Escape.
+- [x] Prevenção de cliques acidentais após o arraste.
+- [x] Bloqueio do arraste quando apenas uma coluna está visível.
+- [x] Limpeza de eventos e temporizadores.
+- [x] Build intermediário sem erros.
+- [ ] Validação do Drag and Drop em dispositivo móvel físico.
 - [ ] Validação completa da responsividade.
 - [ ] Validação de recuperação dos dados e falhas de armazenamento.
 - [x] Integração dos formulários e modais com o TaskService.
