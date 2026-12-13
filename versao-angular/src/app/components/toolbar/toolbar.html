@@ -1,0 +1,58 @@
+<section class="toolbar">
+
+    <form
+        class="search-form"
+        (submit)="$event.preventDefault()"
+    >
+
+        <div class="search-field">
+
+            <input
+                #searchInput
+                type="text"
+                id="search-input"
+                placeholder="Pesquisar tarefas..."
+                aria-label="Pesquisar tarefas"
+                [value]="taskService.searchTerm()"
+                (input)="changeSearch(searchInput.value)"
+            />
+
+            <button
+                type="button"
+                id="clear-search"
+                aria-label="Limpar pesquisa"
+                (click)="clearSearch(searchInput)"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+    </form>
+
+    <select
+        #prioritySelect
+        id="priority-filter"
+        aria-label="Filtrar por prioridade"
+        [value]="taskService.priorityFilter()"
+        (change)="changePriority(prioritySelect.value)"
+    >
+
+        <option value="all">Todas as prioridades</option>
+        <option value="high">Alta</option>
+        <option value="medium">Média</option>
+        <option value="low">Baixa</option>
+
+    </select>
+
+    <button
+        type="button"
+        id="new-task"
+        class="btn-primary"
+        (click)="newTask.emit()"
+    >
+        + Nova tarefa
+    </button>
+
+</section>

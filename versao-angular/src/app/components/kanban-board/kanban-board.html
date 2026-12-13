@@ -1,0 +1,21 @@
+<section
+    class="kanban-board"
+    [class.single-column]="taskService.statusFilter() !== 'all'"
+>
+
+    @for (column of visibleColumns(); track column.status) {
+
+        <app-kanban-column
+            [title]="column.title"
+            [status]="column.status"
+            [tasks]="tasksByStatus()[column.status]"
+            [hasFilters]="taskService.hasFilters()"
+            (edit)="edit.emit($event)"
+            (delete)="delete.emit($event)"
+            (details)="details.emit($event)"
+            (move)="move.emit($event)"
+        />
+
+    }
+
+</section>

@@ -1,0 +1,24 @@
+<section class="task-summary">
+
+    @for (indicator of indicators(); track indicator.status) {
+
+        <button
+            type="button"
+            class="summary-card"
+            [class]="indicator.status"
+            [class.active]="taskService.statusFilter() === indicator.filter"
+            [attr.aria-pressed]="taskService.statusFilter() === indicator.filter"
+            (click)="changeStatus(indicator.filter)"
+        >
+
+            <span class="summary-label">
+                {{ indicator.label }}
+            </span>
+
+            <span>{{ indicator.count }}</span>
+
+        </button>
+
+    }
+
+</section>

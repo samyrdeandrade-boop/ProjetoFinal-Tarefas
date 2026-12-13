@@ -1,0 +1,30 @@
+<header class="app-header">
+
+    <div class="brand">
+
+        <h1>TaskFlow Pro <span>1.0</span></h1>
+
+        <p>Organize. Priorize. Realize.</p>
+
+    </div>
+
+    <div class="header-tools">
+
+        <button
+            type="button"
+            class="preferences-button"
+            aria-label="Preferências"
+            title="Preferências"
+            (click)="openPreferences.emit()"
+        >
+            ⚙
+        </button>
+
+        <div class="datetime">
+            <span id="clock">{{ time() }}</span>
+            <span id="date">{{ date() }}</span>
+        </div>
+
+    </div>
+
+</header>

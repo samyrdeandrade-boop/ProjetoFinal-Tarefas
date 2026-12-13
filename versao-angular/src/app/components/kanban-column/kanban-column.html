@@ -1,0 +1,34 @@
+<section
+    class="kanban-column"
+    [attr.data-status]="status()"
+>
+
+    <h2 [class]="'column-title ' + status() + '-title'">
+        {{ title() }}
+    </h2>
+
+    <div class="task-list" [id]="status() + '-list'">
+
+        @for (task of tasks(); track task.id) {
+
+            <app-task-card
+                [task]="task"
+                (edit)="edit.emit($event)"
+                (delete)="delete.emit($event)"
+                (details)="details.emit($event)"
+                (move)="move.emit($event)"
+            />
+
+        } @empty {
+
+            <p class="empty-state">
+                {{ hasFilters()
+                    ? 'Nenhuma tarefa encontrada'
+                    : 'Nenhuma tarefa' }}
+            </p>
+
+        }
+
+    </div>
+
+</section>

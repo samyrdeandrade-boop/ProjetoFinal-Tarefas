@@ -55,6 +55,25 @@ A aplicação será implementada em três versões, mantendo aparência, funcion
 - [x] Pesquisa independente de acentos e letras maiúsculas.
 - [x] Combinação simultânea dos filtros.
 - [x] Indicador da quantidade de resultados encontrados.
+
+**Decisão de implementação — 13/12/2026**
+
+Durante o desenvolvimento da versão Angular, decidiu-se
+remover o botão Pesquisar, uma vez que a pesquisa instantânea
+já atualiza os resultados automaticamente durante a digitação.
+
+A alteração simplifica a interface, elimina uma ação
+redundante e melhora o aproveitamento do espaço disponível,
+sem comprometer os requisitos do enunciado.
+
+- [x] Remoção do botão Pesquisar na versão Angular.
+- [ ] Aplicação da alteração na versão React.
+- [ ] Aplicação da alteração na versão jQuery.
+- [ ] Validação comparativa da responsividade.
+
+A pesquisa instantânea, o botão de limpeza, o filtro por
+prioridade e a combinação de filtros permanecem disponíveis.
+
       4.3. Gerenciamento de tarefas
 - [x] Modal reutilizável para criação e edição.
 - [x] Visualização dos detalhes das tarefas.
@@ -401,8 +420,23 @@ Exemplos
 - [x] Verificação inicial de compilação TypeScript.
 - [x] Implementação de 10 testes automatizados do TaskService.
 - [x] Execução bem-sucedida dos 12 testes automatizados (13/12/2026).
+- [x] Reaproveitamento do CSS da versão React.
+- [x] Implementação do cabeçalho com data e relógio.
+- [x] Dashboard com indicadores dinâmicos.
+- [x] Indicadores interativos com filtros por estado.
+- [x] Barra de pesquisa e filtro por prioridade.
+- [x] Componentes reutilizáveis de ícones SVG.
+- [x] Estrutura dos cartões de tarefas.
+- [x] Organização das colunas Kanban.
+- [x] Integração dos componentes com o TaskService.
+- [x] Contador dinâmico de resultados.
+- [x] Validação inicial do layout no navegador.
+- [x] Remoção do botão Pesquisar.
+- [ ] Validação dos cartões com tarefas reais.
+- [ ] Validação completa da responsividade.
 - [ ] Validação de recuperação dos dados e falhas de armazenamento.
-- [ ] Integração do Service com os componentes da interface.
+- [ ] Integração dos formulários e modais com o TaskService.
+- [ ] Atualização dos testes dos componentes Angular.
 
       Controle de qualidade — jQuery
       Testes funcionais realizados durante o desenvolvimento no Chrome, com confirmação do autor:

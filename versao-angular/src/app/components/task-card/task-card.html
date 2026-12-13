@@ -1,0 +1,90 @@
+<article
+    class="task-card"
+    [attr.data-id]="task().id"
+    (click)="openDetails()"
+>
+
+    <span [class]="'task-priority priority-' + task().priority">
+        {{ priorities[task().priority] }}
+    </span>
+
+    <h3 class="task-title">
+
+        <button
+            type="button"
+            class="task-title-button"
+            [attr.aria-label]="'Ver detalhes de ' + task().title"
+        >
+            {{ task().title }}
+        </button>
+
+    </h3>
+
+    <p class="task-description">
+        {{ task().description }}
+    </p>
+
+    <div
+        class="task-actions"
+        (click)="$event.stopPropagation()"
+    >
+
+        <button
+            type="button"
+            class="task-action edit-task"
+            (click)="openEdit()"
+        >
+            <app-action-icon type="edit" />
+            <span>Editar</span>
+        </button>
+
+        <button
+            type="button"
+            class="task-action delete-task"
+            (click)="openDelete()"
+        >
+            <app-action-icon type="delete" />
+            <span>Excluir</span>
+        </button>
+
+        <button
+            #moveButton
+            type="button"
+            class="task-action move-task"
+            [attr.aria-expanded]="isMoveOpen()"
+            [attr.aria-controls]="'move-menu-' + task().id"
+            (click)="toggleMove()"
+        >
+            <app-action-icon type="move" />
+            <span>Mover</span>
+        </button>
+
+    </div>
+
+    <div
+        [id]="'move-menu-' + task().id"
+        class="task-move-menu"
+        [hidden]="!isMoveOpen()"
+        (click)="$event.stopPropagation()"
+    >
+
+        <p class="move-menu-title">Mover tarefa para:</p>
+
+        @for (status of statuses; track status.value) {
+
+            <button
+                type="button"
+                [class]="'move-option move-option-' + status.value"
+                [class.current-status]="task().status === status.value"
+                [disabled]="task().status === status.value"
+                (click)="handleMove(status.value)"
+            >
+                {{ status.label }}
+                {{ task().status === status.value ? ' ✓' : '' }}
+            </button>
+
+        }
+
+    </div>
+
+</article>
