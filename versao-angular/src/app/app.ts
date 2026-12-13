@@ -12,8 +12,14 @@ import { KanbanBoard } from './components/kanban-board/kanban-board';
 import { TaskForm } from './components/task-form/task-form';
 import { TaskDetails } from './components/task-details/task-details';
 import { DeleteConfirm } from './components/delete-confirm/delete-confirm';
+import { PreferencesModal } from './components/preferences-modal/preferences-modal';
+import { ToastContainer } from './components/toast-container/toast-container';
 
 import { Task as TaskService } from './services/task';
+
+import {
+    Notification as NotificationService
+} from './services/notification';
 
 import {
     Task,
@@ -31,6 +37,7 @@ type ModalState =
         taskId: string;
         returnToDetails: boolean;
     }
+    | { type: 'preferences' }
     | null;
 
 @Component({
@@ -43,7 +50,9 @@ type ModalState =
         KanbanBoard,
         TaskForm,
         TaskDetails,
-        DeleteConfirm
+        DeleteConfirm,
+        PreferencesModal,
+        ToastContainer
     ],
     templateUrl: './app.html',
     styleUrl: './app.css'
@@ -52,16 +61,23 @@ export class App {
 
     readonly taskService = inject(TaskService);
 
+    readonly notificationService =
+        inject(NotificationService);
+
     // ESTADO DOS MODAIS
 
     readonly modal = signal<ModalState>(null);
 
     readonly selectedTask = computed(() => {
 
-        const taskId = this.modal()?.taskId;
+        const modal = this.modal();
 
-        return taskId
-            ? this.taskService.getTaskById(taskId)
+        if (!modal || modal.type === 'preferences') {
+            return undefined;
+        }
+
+        return modal.taskId
+            ? this.taskService.getTaskById(modal.taskId)
             : undefined;
 
     });
@@ -72,7 +88,9 @@ export class App {
 
         if (!this.taskService.storageAvailable()) {
 
-            console.error('O armazenamento não está disponível.');
+            this.notificationService.notifyError(
+                'O armazenamento não está disponível.'
+            );
 
             return;
         }
@@ -118,6 +136,16 @@ export class App {
 
     }
 
+    // ABRIR PREFERÊNCIAS
+
+    openPreferences(): void {
+
+        this.modal.set({
+            type: 'preferences'
+        });
+
+    }
+
     // FECHAR MODAL
 
     closeModal(): void {
@@ -157,11 +185,19 @@ export class App {
         if (!result.success) {
 
             if (result.error) {
-                console.error(result.error);
+
+                this.notificationService.notifyError(
+                    result.error
+                );
+
             }
 
             return false;
         }
+
+        this.notificationService.notifyTask(
+            result.action
+        );
 
         return true;
 

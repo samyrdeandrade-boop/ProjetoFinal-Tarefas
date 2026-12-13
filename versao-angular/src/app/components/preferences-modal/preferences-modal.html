@@ -1,0 +1,81 @@
+<app-modal
+    titleId="preferences-title"
+    (close)="close.emit()"
+>
+
+    <div class="modal-header">
+
+        <h2 id="preferences-title">Preferências</h2>
+
+        <button
+            type="button"
+            class="modal-close"
+            aria-label="Fechar preferências"
+            (click)="close.emit()"
+        >
+            ×
+        </button>
+
+    </div>
+
+    <fieldset class="notification-preferences">
+
+        <legend>Modo de notificações</legend>
+
+        @for (option of modes; track option.value) {
+
+            <label class="preference-option">
+
+                <input
+                    type="radio"
+                    name="notification-mode"
+                    [value]="option.value"
+                    [checked]="notificationService.mode() === option.value"
+                    (change)="changeMode(option.value)"
+                />
+
+                <div>
+
+                    <strong>{{ option.title }}</strong>
+
+                    <p>{{ option.description }}</p>
+
+                </div>
+
+            </label>
+
+        }
+
+    </fieldset>
+
+    @if (notificationService.mode() === 'silent') {
+
+        <div class="preferences-note" role="status">
+
+            <strong>
+                Modo Não Perturbe ativado
+            </strong>
+
+            <p>
+                As mensagens motivacionais foram desativadas.
+                Mensagens de erro, alertas importantes e
+                confirmações de segurança permanecem ativos.
+            </p>
+
+        </div>
+
+    }
+
+    <div class="modal-actions">
+
+        <button
+            type="button"
+            class="btn-primary"
+            (click)="close.emit()"
+        >
+            Fechar
+        </button>
+
+    </div>
+
+</app-modal>

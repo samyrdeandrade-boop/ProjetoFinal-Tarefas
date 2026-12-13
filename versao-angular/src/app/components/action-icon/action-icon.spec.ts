@@ -4,7 +4,7 @@ import { ActionIcon } from './action-icon';
 describe('ActionIcon', () => {
   let component: ActionIcon;
   let fixture: ComponentFixture<ActionIcon>;
-
+  
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ActionIcon],
@@ -12,10 +12,16 @@ describe('ActionIcon', () => {
 
     fixture = TestBed.createComponent(ActionIcon);
     component = fixture.componentInstance;
+
+    fixture.componentRef.setInput('type', 'edit');
+
     await fixture.whenStable();
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+  
 });
+
+

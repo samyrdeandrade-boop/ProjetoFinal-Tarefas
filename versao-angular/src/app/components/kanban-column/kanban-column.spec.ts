@@ -5,6 +5,7 @@ describe('KanbanColumn', () => {
   let component: KanbanColumn;
   let fixture: ComponentFixture<KanbanColumn>;
 
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [KanbanColumn],
@@ -12,6 +13,11 @@ describe('KanbanColumn', () => {
 
     fixture = TestBed.createComponent(KanbanColumn);
     component = fixture.componentInstance;
+
+    fixture.componentRef.setInput('title', 'Por Fazer');
+    fixture.componentRef.setInput('status', 'todo');
+    fixture.componentRef.setInput('tasks', []);
+
     await fixture.whenStable();
   });
 

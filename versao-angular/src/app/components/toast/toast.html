@@ -1,0 +1,36 @@
+<div
+    [class]="'toast toast-' + notification().color"
+    [class.toast-closing]="isClosing()"
+>
+
+    <span class="toast-icon" aria-hidden="true">
+        {{ notification().icon }}
+    </span>
+
+    <div class="toast-content">
+
+        <strong>{{ notification().title }}</strong>
+
+        <p>{{ notification().message }}</p>
+
+    </div>
+
+    <button
+        type="button"
+        class="toast-close"
+        aria-label="Fechar notificação"
+        (click)="close()"
+    >
+        ×
+    </button>
+
+    @if (!isError()) {
+
+        <div
+            class="toast-progress"
+            aria-hidden="true"
+        ></div>
+
+    }
+
+</div>

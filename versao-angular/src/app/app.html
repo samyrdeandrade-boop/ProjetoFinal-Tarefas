@@ -1,4 +1,6 @@
-<app-header />
+<app-header
+    (openPreferences)="openPreferences()"
+/>
 
 <main class="dashboard">
 
@@ -67,3 +69,15 @@
     }
 
 }
+
+@if (modal()?.type === 'preferences') {
+
+    <app-preferences-modal
+        (close)="closeModal()"
+    />
+
+}
+
+<app-toast-container
+    [showErrors]="modal() === null"
+/>

@@ -7,15 +7,18 @@ import {
     AfterViewInit,
     OnDestroy
 } from '@angular/core';
+import { ToastContainer } from '../toast-container/toast-container';
 
 @Component({
     selector: 'app-modal',
     standalone: true,
+    imports: [ToastContainer],
     templateUrl: './modal.html',
     styleUrl: './modal.css',
     host: {
         style: 'display: contents'
     }
+    
 })
 export class Modal implements AfterViewInit, OnDestroy {
 

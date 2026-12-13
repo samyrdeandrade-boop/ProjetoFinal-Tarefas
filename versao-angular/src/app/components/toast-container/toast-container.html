@@ -1,0 +1,52 @@
+@if (inline()) {
+
+    <div class="modal-errors" aria-live="assertive">
+
+        @for (item of errors(); track item.id) {
+
+            <app-toast
+                [notification]="item"
+                (dismiss)="dismiss($event)"
+            />
+
+        }
+
+    </div>
+
+} @else {
+
+    <div class="toast-container">
+
+        @if (showErrors()) {
+
+            <div id="toast-errors" aria-live="assertive">
+
+                @for (item of errors(); track item.id) {
+
+                    <app-toast
+                        [notification]="item"
+                        (dismiss)="dismiss($event)"
+                    />
+
+                }
+
+            </div>
+
+        }
+
+        <div id="toast-messages" aria-live="polite">
+
+            @for (item of messages(); track item.id) {
+
+                <app-toast
+                    [notification]="item"
+                    (dismiss)="dismiss($event)"
+                />
+
+            }
+
+        </div>
+
+    </div>
+
+}

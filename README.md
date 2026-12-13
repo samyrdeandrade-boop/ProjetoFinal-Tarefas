@@ -460,11 +460,42 @@ Exemplos
 - [x] Bloqueio do arraste quando apenas uma coluna está visível.
 - [x] Limpeza de eventos e temporizadores.
 - [x] Build intermediário sem erros.
+- [x] Modelo de dados das notificações com TypeScript.
+- [x] Reaproveitamento das 120 mensagens motivacionais.
+- [x] Service centralizado de notificações com Signals.
+- [x] Componentes reutilizáveis Toast e ToastContainer.
+- [x] Injeção de dependências para compartilhamento das notificações.
+- [x] Seleção aleatória de mensagens sem repetição consecutiva.
+- [x] Fechamento automático e manual das notificações.
+- [x] Barra indicadora do tempo restante.
+- [x] Limpeza dos temporizadores.
+- [x] Celebração especial de todas as tarefas concluídas.
+- [x] Modal de preferências.
+- [x] Modo Profissional.
+- [x] Modo Divertido.
+- [x] Modo Não Perturbe.
+- [x] Persistência das preferências no Local Storage.
+- [x] Integração das notificações com as operações CRUD.
+- [x] Integração das notificações com o Drag and Drop.
+- [x] Estrutura de notificações de erro dentro dos modais.
+- [x] Validação funcional das notificações e preferências.
+- [x] Implementação funcional da versão Angular concluída em 13/12/2026.
 - [ ] Validação do Drag and Drop em dispositivo móvel físico.
 - [ ] Validação completa da responsividade.
-- [ ] Validação de recuperação dos dados e falhas de armazenamento.
+- [x] Validação de recuperação dos dados e falhas de armazenamento.
 - [x] Integração dos formulários e modais com o TaskService.
-- [ ] Atualização dos testes dos componentes Angular.
+- [x] Atualização dos testes dos componentes Angular.
+- [x] Configuração dos inputs obrigatórios nos testes.
+- [x] Função reutilizável para simulação do elemento HTML dialog.
+- [x] Validação de 18 arquivos de testes.
+- [x] Aprovação dos 28 testes automatizados (13/12/2026).
+- [x] Simulação de falha de gravação no Local Storage.
+- [x] Validação das notificações de erro dentro dos modais.
+- [x] Recuperação após falha de gravação.
+- [x] Revisão da estrutura de arquivos.
+- [x] Build final de produção.
+- [x] Execução da versão compilada através de servidor HTTP local.
+- [x] Validação funcional da versão de produção.
 
       Controle de qualidade — jQuery
       Testes funcionais realizados durante o desenvolvimento no Chrome, com confirmação do autor:
