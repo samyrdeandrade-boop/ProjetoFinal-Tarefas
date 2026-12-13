@@ -1,0 +1,129 @@
+<app-modal
+    titleId="modal-title"
+    (close)="close.emit()"
+>
+
+    <div class="modal-header">
+
+        <h2 id="modal-title">
+            {{ isEditing() ? 'Editar tarefa' : 'Nova tarefa' }}
+        </h2>
+
+        <button
+            type="button"
+            class="modal-close"
+            aria-label="Fechar formulário"
+            (click)="close.emit()"
+        >
+            ×
+        </button>
+
+    </div>
+
+    <form
+        id="task-form"
+        (submit)="handleSubmit($event)"
+    >
+
+        <div class="form-group">
+
+            <label for="task-title">Título</label>
+
+            <input
+                #titleInput
+                type="text"
+                id="task-title"
+                name="title"
+                [value]="task()?.title ?? ''"
+                placeholder="Digite o título da tarefa..."
+                (input)="clearValidation(titleInput)"
+                required
+                autofocus
+            />
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="task-description">
+                Descrição
+            </label>
+
+            <textarea
+                id="task-description"
+                name="description"
+                rows="4"
+                [value]="task()?.description ?? ''"
+                placeholder="Descreva a tarefa..."
+            ></textarea>
+
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+
+                <label for="task-priority">
+                    Prioridade
+                </label>
+
+                <select
+                    id="task-priority"
+                    name="priority"
+                    [value]="task()?.priority ?? 'medium'"
+                >
+
+                    <option value="low">Baixa</option>
+                    <option value="medium">Média</option>
+                    <option value="high">Alta</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="task-status">
+                    Estado
+                </label>
+
+                <select
+                    id="task-status"
+                    name="status"
+                    [value]="task()?.status ?? 'todo'"
+                >
+
+                    <option value="todo">Por Fazer</option>
+                    <option value="progress">Em Progresso</option>
+                    <option value="completed">Concluída</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                class="btn-secondary"
+                (click)="close.emit()"
+            >
+                Cancelar
+            </button>
+
+            <button
+                type="submit"
+                class="btn-primary"
+            >
+                {{ isEditing()
+                    ? 'Guardar alterações'
+                    : 'Guardar tarefa' }}
+            </button>
+
+        </div>
+
+    </form>
+
+</app-modal>

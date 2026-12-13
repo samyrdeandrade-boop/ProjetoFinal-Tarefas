@@ -432,10 +432,23 @@ Exemplos
 - [x] Contador dinâmico de resultados.
 - [x] Validação inicial do layout no navegador.
 - [x] Remoção do botão Pesquisar.
-- [ ] Validação dos cartões com tarefas reais.
+- [x] Validação dos cartões com tarefas reais.
+- [x] Componente reutilizável de modal com ng-content.
+- [x] Formulário reutilizável de criação e edição.
+- [x] Geração de identificadores únicos.
+- [x] Validação dos campos do formulário.
+- [x] Visualização dos detalhes das tarefas.
+- [x] Confirmação personalizada de exclusão.
+- [x] Controle dos modais através de Signals.
+- [x] Movimentação de tarefas pelo botão Mover.
+- [x] Reabertura de tarefas concluídas.
+- [x] Fechamento dos modais com Escape.
+- [x] Validação funcional das operações CRUD.
+- [x] Validação da persistência após atualização da página.
+- [x] Build intermediário sem erros ou avisos.
 - [ ] Validação completa da responsividade.
 - [ ] Validação de recuperação dos dados e falhas de armazenamento.
-- [ ] Integração dos formulários e modais com o TaskService.
+- [x] Integração dos formulários e modais com o TaskService.
 - [ ] Atualização dos testes dos componentes Angular.
 
       Controle de qualidade — jQuery

@@ -1,0 +1,82 @@
+<app-modal
+    titleId="details-modal-title"
+    (close)="close.emit()"
+>
+
+    <div class="modal-header">
+
+        <h2 id="details-modal-title">Detalhes da tarefa</h2>
+
+        <button
+            type="button"
+            class="modal-close"
+            aria-label="Fechar detalhes"
+            (click)="close.emit()"
+        >
+            ×
+        </button>
+
+    </div>
+
+    <div class="details-content">
+
+        <h3 class="details-title">
+            {{ task().title }}
+        </h3>
+
+        <div class="details-labels">
+
+            <span [class]="'task-priority priority-' + task().priority">
+                Prioridade {{ priorities[task().priority] }}
+            </span>
+
+            <span [class]="'details-status details-status-' + task().status">
+                {{ statuses[task().status] }}
+            </span>
+
+        </div>
+
+        <div class="details-description-group">
+
+            <h4>Descrição</h4>
+
+            <p id="details-description">
+                {{ task().description || 'Nenhuma descrição informada.' }}
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="modal-actions details-actions">
+
+        <button
+            type="button"
+            class="task-action delete-task"
+            (click)="delete.emit(task())"
+        >
+            <app-action-icon type="delete" />
+            <span>Excluir</span>
+        </button>
+
+        <button
+            type="button"
+            class="task-action edit-task"
+            (click)="edit.emit(task())"
+        >
+            <app-action-icon type="edit" />
+            <span>Editar</span>
+        </button>
+
+        <button
+            type="button"
+            class="btn-primary"
+            (click)="close.emit()"
+            autofocus
+        >
+            Fechar
+        </button>
+
+    </div>
+
+</app-modal>

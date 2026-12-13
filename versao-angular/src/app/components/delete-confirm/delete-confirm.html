@@ -1,0 +1,49 @@
+<app-modal
+    titleId="delete-modal-title"
+    className="delete-modal"
+    (close)="close.emit()"
+>
+
+    <div class="modal-header">
+
+        <h2 id="delete-modal-title">Excluir tarefa?</h2>
+
+    </div>
+
+    <div class="delete-content">
+
+        <p>Deseja realmente excluir a tarefa abaixo?</p>
+
+        <strong id="delete-task-title">
+            {{ task().title }}
+        </strong>
+
+        <p id="delete-warning">
+            Esta ação não poderá ser desfeita.
+        </p>
+
+    </div>
+
+    <div class="modal-actions">
+
+        <button
+            type="button"
+            class="btn-secondary"
+            (click)="close.emit()"
+            autofocus
+        >
+            Cancelar
+        </button>
+
+        <button
+            type="button"
+            class="btn-danger"
+            (click)="confirm.emit(task().id)"
+        >
+            <app-action-icon type="delete" />
+            <span>Excluir tarefa</span>
+        </button>
+
+    </div>
+
+</app-modal>

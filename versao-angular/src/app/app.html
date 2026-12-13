@@ -13,7 +13,9 @@
 
     <app-dashboard />
 
-    <app-toolbar />
+    <app-toolbar
+        (newTask)="openTaskForm()"
+    />
 
     <p class="filter-results" role="status">
 
@@ -23,7 +25,45 @@
     </p>
 
     <app-kanban-board
+        (edit)="openEditForm($event)"
+        (delete)="openDeleteConfirm($event)"
+        (details)="openTaskDetails($event)"
         (move)="moveTask($event)"
     />
 
 </main>
+
+@if (modal()?.type === 'form') {
+
+    <app-task-form
+        [task]="selectedTask()"
+        (save)="saveTask($event)"
+        (close)="closeModal()"
+    />
+
+}
+
+@if (selectedTask(); as task) {
+
+    @if (modal()?.type === 'details') {
+
+        <app-task-details
+            [task]="task"
+            (edit)="openEditForm($event)"
+            (delete)="openDeleteConfirm($event)"
+            (close)="closeModal()"
+        />
+
+    }
+
+    @if (modal()?.type === 'delete') {
+
+        <app-delete-confirm
+            [task]="task"
+            (confirm)="deleteTask($event)"
+            (close)="cancelDelete()"
+        />
+
+    }
+
+}

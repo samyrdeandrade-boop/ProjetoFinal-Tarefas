@@ -1,0 +1,10 @@
+<dialog
+    #dialog
+    [class]="'task-modal ' + className()"
+    [attr.aria-labelledby]="titleId()"
+    (cancel)="handleCancel($event)"
+>
+
+    <ng-content />
+
+</dialog>
