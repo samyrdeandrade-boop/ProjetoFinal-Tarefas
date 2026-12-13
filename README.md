@@ -379,6 +379,31 @@ Exemplos
 - [ ] Validação em dispositivo móvel físico.
 - [ ] Testes entre diferentes navegadores.
 - [ ] Simulação de falhas de armazenamento.
+
+### Desenvolvimento da versão Angular
+
+- [x] Configuração do ambiente Angular com Angular CLI.
+- [x] Arquitetura baseada em componentes Standalone.
+- [x] Modelo de dados com interfaces e tipos TypeScript.
+- [x] Service centralizado para gerenciamento de tarefas.
+- [x] Gerenciamento de estado com Signals.
+- [x] Estado derivado e indicadores com computed().
+- [x] Implementação das operações CRUD no Service.
+- [x] Movimentação de tarefas entre estados.
+- [x] Persistência no Local Storage.
+- [x] Tratamento de erros de armazenamento.
+- [x] Preservação dos dados anteriores em caso de falha de gravação.
+- [x] Pesquisa independente de acentos e maiúsculas.
+- [x] Combinação de filtros por estado e prioridade.
+- [x] Ordenação automática por prioridade.
+- [x] Lógica de celebração de todas as tarefas concluídas.
+- [x] Retornos tipados para integração com as notificações.
+- [x] Verificação inicial de compilação TypeScript.
+- [x] Implementação de 10 testes automatizados do TaskService.
+- [x] Execução bem-sucedida dos 12 testes automatizados (13/12/2026).
+- [ ] Validação de recuperação dos dados e falhas de armazenamento.
+- [ ] Integração do Service com os componentes da interface.
+
       Controle de qualidade — jQuery
       Testes funcionais realizados durante o desenvolvimento no Chrome, com confirmação do autor:
 - [x] Criação de tarefas e validação do formulário.
